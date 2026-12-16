@@ -1,0 +1,26 @@
+{{define "title"}}Sign in · CHANGEME_BRAND{{end}}
+{{define "bodyclass"}}page-auth{{end}}
+{{define "main"}}
+<section class="auth">
+  <div class="panel auth__panel">
+    <h1 class="auth__title">{{seg14 "SIGN IN" 0}}</h1>
+    {{if .Next}}<p class="auth__note">Sign in to continue to <code>{{.Next}}</code>.</p>{{end}}
+    <form method="post" action="/login{{if .Next}}?next={{.Next}}{{end}}" class="form" data-form>
+      <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+      <div class="field{{if .FieldError "email"}} field--error{{end}}">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required maxlength="254" value="{{.FieldValue "email"}}"{{if .FieldError "email"}} aria-invalid="true" aria-describedby="email-err"{{end}}>
+        {{with .FieldError "email"}}<p class="field__err" id="email-err">{{.}}</p>{{end}}
+      </div>
+      <div class="field{{if .FieldError "password"}} field--error{{end}}">
+        <div class="field__top"><label for="password">Password</label><a href="/reset-password">Forgot it?</a></div>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"{{if .FieldError "password"}} aria-invalid="true" aria-describedby="password-err"{{end}}>
+        {{with .FieldError "password"}}<p class="field__err" id="password-err">{{.}}</p>{{end}}
+      </div>
+      {{template "form-status" .}}
+      <button class="btn btn--lit btn--wide" type="submit">{{template "icon-play"}}<span>Sign in</span></button>
+    </form>
+    <p class="auth__alt">No account yet? <a href="/contact#access">Request access</a></p>
+  </div>
+</section>
+{{end}}

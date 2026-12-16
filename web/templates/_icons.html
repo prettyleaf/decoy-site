@@ -1,0 +1,4 @@
+{{define "icon-play"}}<svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11L13 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/></svg>{{end}}
+{{define "icon-arrow"}}<svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>{{end}}
+{{define "icon-copy"}}<svg class="icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM2.5 10.5v-8h8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>{{end}}
+{{define "form-status"}}<p class="form-status{{with .Form}} form-status--{{.Kind}}{{end}}" role="status" aria-live="polite" data-form-status>{{with .Form}}{{.Message}}{{end}}</p>{{end}}

@@ -1,0 +1,7 @@
+/decoy-site
+/dist/
+.impeccable/review/
+.impeccable/decision/
+.impeccable/refs/
+.impeccable/mocks/
+.impeccable/hook.cache.json

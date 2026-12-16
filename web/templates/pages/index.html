@@ -1,0 +1,113 @@
+{{define "title"}}CHANGEME_BRAND · Telemetry ingest at the CHANGEME_CITY edge{{end}}
+{{define "bodyclass"}}page-home{{end}}
+{{define "main"}}
+<section class="hero">
+  <div class="hero__copy">
+    <h1 class="hero__title">
+      <span class="hero__line">{{seg14 "LOGS IN" 0}}</span>
+      <span class="hero__line">{{seg14 "ANSWERS OUT" 0}}</span>
+    </h1>
+    <p class="hero__lede">Log ingest at the CHANGEME_CITY edge. 30 days, one dashboard, invite-only.</p>
+    <div class="actions">
+      <a class="btn btn--lit" href="/contact#access">{{template "icon-play"}}<span>Request access</span></a>
+      <a class="btn btn--line" href="/docs/quickstart">Read the docs</a>
+    </div>
+  </div>
+
+  {{with .Edge}}
+  <aside class="panel edge" aria-labelledby="edge-title" data-edge>
+    <div class="panel__head">
+      <h2 class="label" id="edge-title">Edge CHANGEME_REGION</h2>
+      <span class="label label--dim">CHANGEME_HOST</span>
+    </div>
+    <div class="edge__eps">
+      <span class="label">Events accepted per second</span>
+      <span class="edge__big" data-metric="eps" data-cells="5">{{seg7 .EPS 5}}</span>
+    </div>
+    <div class="edge__pair">
+      <div>
+        <span class="label">Accept time, median</span>
+        <span class="edge__mid"><span data-metric="p50" data-cells="3">{{seg7 .P50 3}}</span><span class="unit">ms</span></span>
+      </div>
+      <div>
+        <span class="label">Rejected</span>
+        <span class="edge__mid"><span data-metric="rejected" data-cells="3">{{seg7 (pct .Rejected 2) 3}}</span><span class="unit">%</span></span>
+      </div>
+    </div>
+  {{end}}
+    <ul class="edge__rows" aria-label="Components">
+      {{range .Components}}
+      <li><span>{{.Name}}</span><span class="state state--ok">{{seg14 "OK" 2}}</span></li>
+      {{end}}
+    </ul>
+    <a class="edge__more" href="/status">Status history {{template "icon-arrow"}}</a>
+  </aside>
+</section>
+
+<section class="send" aria-labelledby="send-title">
+  <div class="send__intro">
+    <h2 class="h2 h2--seg" id="send-title">{{seg14 "FIRST EVENT" 0}}</h2>
+    <p>Any HTTP client will do. One JSON object per event, or newline-delimited JSON for a batch of up to 5,000 events or 1&nbsp;MiB.</p>
+    <a class="link" href="/docs/sending-events">Batching, gzip and retries {{template "icon-arrow"}}</a>
+  </div>
+  <figure class="code code--annotated">
+    <figcaption class="code__head"><span class="label">Request</span><button class="code__copy" type="button" data-copy="#first-request">{{template "icon-copy"}}<span>Copy</span></button></figcaption>
+<pre id="first-request"><code><span class="ln">curl https://CHANGEME_HOST/v1/events \</span><span class="ln">  -H "Authorization: Bearer $INGEST_TOKEN" \</span><span class="ln">  -H "Content-Type: application/json" \</span><span class="ln">  -d '{"level":"info","service":"api","msg":"deploy finished"}'</span></code></pre>
+    <ol class="code__notes">
+      <li><span class="code__n">1</span><span>The edge nearest your servers. Events stay in its region.</span></li>
+      <li><span class="code__n">2</span><span>An ingest token from your project settings. It can only write.</span></li>
+      <li><span class="code__n">3</span><span>JSON for one event, <code>application/x-ndjson</code> for a batch.</span></li>
+      <li><span class="code__n">4</span><span>Any fields you like. <code>level</code>, <code>service</code> and <code>msg</code> get their own columns.</span></li>
+    </ol>
+    <div class="code__reply">
+      <span class="label">Response</span>
+<pre><code>HTTP/2 202
+content-type: application/json
+
+{"accepted": 1, "batch": "b_01JF8Q2M4W7T3X9V"}</code></pre>
+    </div>
+  </figure>
+</section>
+
+<section class="ledger" aria-labelledby="ledger-title">
+  <div class="ledger__head">
+    <h2 class="h2 h2--seg" id="ledger-title">{{seg14 "LAST 6 HOURS" 0}}</h2>
+    <p>Events accepted at this edge, counted before storage. The current hour is still filling.</p>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ledger-title">
+  <table class="table">
+    <thead><tr><th scope="col">Hour, UTC</th><th scope="col">Events</th><th scope="col">Batches</th><th scope="col">Accept p50</th><th scope="col">Rejected</th></tr></thead>
+    <tbody>
+    {{range .Hours 6}}
+      <tr{{if .Current}} class="is-now"{{end}}>
+        <th scope="row">{{hhmm .Hour}}{{if .Current}} <span class="now">now</span>{{end}}</th>
+        <td class="num">{{seg7 (mega .Events) 3}}<span class="unit">M</span></td><td class="num">{{seg7 (kilo .Batches) 3}}<span class="unit">k</span></td><td class="num">{{seg7 .P50 3}}<span class="unit">ms</span></td><td class="num">{{seg7 (pct .Rejected 2) 3}}<span class="unit">%</span></td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="spec" aria-labelledby="spec-title">
+  <h2 class="h2 h2--seg" id="spec-title">{{seg14 "WHAT YOU GET" 0}}</h2>
+  <dl class="spec__list">
+    <div><dt class="label">Ingest</dt><dd>HTTPS with JSON or NDJSON, gzip accepted. Batches up to 1&nbsp;MiB are acknowledged in one round trip and are idempotent by batch ID, so retries never duplicate events.</dd></div>
+    <div><dt class="label">Retention</dt><dd>30 days, all of it searchable. Export any time range to NDJSON from the dashboard or the API.</dd></div>
+    <div><dt class="label">Query</dt><dd>Field filters, full-text search and time ranges. Saved searches can run on a schedule and email the team when they match.</dd></div>
+    <div><dt class="label">Access</dt><dd>One organisation per team, member roles, and separate tokens per project for writing and reading.</dd></div>
+    <div><dt class="label">Data location</dt><dd>Events sent to CHANGEME_HOST are stored in CHANGEME_CITY and are not copied out of the region.</dd></div>
+  </dl>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+  <div class="close__panel panel">
+    <h2 class="close__title" id="close-title"><span class="hero__line">{{seg14 "REQUEST" 0}}</span><span class="hero__line">{{seg14 "ACCESS" 0}}</span></h2>
+    <p>We open a few teams at a time. Tell us what you would send and roughly how much, and we will reply when there is room.</p>
+    <div class="actions">
+      <a class="btn btn--lit" href="/contact#access">{{template "icon-play"}}<span>Request access</span></a>
+      <a class="btn btn--line btn--plain" href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a>
+    </div>
+  </div>
+</section>
+{{end}}

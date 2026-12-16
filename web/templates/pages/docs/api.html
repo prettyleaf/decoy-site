@@ -1,0 +1,67 @@
+{{define "title"}}API reference · CHANGEME_BRAND docs{{end}}
+{{define "bodyclass"}}page-docs{{end}}
+{{define "main"}}
+<div class="docs">
+  {{template "docs-nav" .}}
+  <article class="prose">
+    <h1 class="page-title">{{seg14 "API" 0}}</h1>
+    <p class="lede">Base URL for this edge: <code>https://CHANGEME_HOST</code>. Requests and responses are JSON unless noted. Every response carries an <code>X-Request-Id</code>; quote it when you write to us.</p>
+
+    <h2 id="auth">Authentication</h2>
+    <p>Send a token in the <code>Authorization</code> header:</p>
+<pre><code>Authorization: Bearer ek_live_3kX9…</code></pre>
+    <p>Tokens start with <code>ek_live_</code> or <code>ek_test_</code> followed by 32 letters and digits. Ingest tokens work on <code>/v1/events</code>, <code>/v1/logs</code> and <code>/v1/batch</code>; API tokens work everywhere else.</p>
+
+    <h2 id="endpoints">Endpoints</h2>
+    <table class="table table--doc table--api">
+      <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Token</th><th scope="col">Does</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST</code></td><th scope="row"><code>/v1/events</code></th><td>ingest</td><td>Store one event (JSON).</td></tr>
+        <tr><td><code>POST</code></td><th scope="row"><code>/v1/batch</code></th><td>ingest</td><td>Store up to 5,000 events (NDJSON).</td></tr>
+        <tr><td><code>POST</code></td><th scope="row"><code>/v1/logs</code></th><td>ingest</td><td>Store plain-text lines; each line becomes <code>msg</code>.</td></tr>
+        <tr><td><code>GET</code> <code>POST</code></td><th scope="row"><code>/v1/query</code></th><td>API</td><td>Search a time range. Parameters below.</td></tr>
+        <tr><td><code>GET</code></td><th scope="row"><code>/api/v1/me</code></th><td>API</td><td>The token's organisation, project and scopes.</td></tr>
+        <tr><td><code>GET</code> <code>POST</code></td><th scope="row"><code>/api/v1/projects</code></th><td>API</td><td>List or create projects.</td></tr>
+        <tr><td><code>GET</code> <code>POST</code></td><th scope="row"><code>/api/v1/tokens</code></th><td>API</td><td>List or create tokens in the token's project.</td></tr>
+        <tr><td><code>GET</code> <code>POST</code></td><th scope="row"><code>/api/v1/searches</code></th><td>API</td><td>List or create saved searches.</td></tr>
+        <tr><td><code>GET</code></td><th scope="row"><a href="/api/v1/status"><code>/api/v1/status</code></a></th><td>none</td><td>The status page as JSON.</td></tr>
+        <tr><td><code>GET</code></td><th scope="row"><a href="/api/v1/health"><code>/api/v1/health</code></a></th><td>none</td><td>Liveness of this edge.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="query">Query parameters</h2>
+    <table class="table table--doc">
+      <thead><tr><th scope="col">Name</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>q</code></th><td>empty</td><td>Filter expression, same syntax as the dashboard: <code>service:api level:error "timeout"</code>.</td></tr>
+        <tr><th scope="row"><code>from</code>, <code>to</code></th><td>last hour</td><td>RFC&nbsp;3339 times or relative values such as <code>-15m</code>.</td></tr>
+        <tr><th scope="row"><code>limit</code></th><td>100</td><td>Up to 1,000 events per page.</td></tr>
+        <tr><th scope="row"><code>cursor</code></th><td>none</td><td>The <code>next</code> value from the previous page.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="errors">Errors</h2>
+    <p>Errors share one shape:</p>
+<pre><code>{
+  "error": {
+    "code": "invalid_token",
+    "message": "The token is unknown or has been revoked.",
+    "request_id": "9f2c41d07ab3e815"
+  }
+}</code></pre>
+    <table class="table table--doc">
+      <thead><tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">400</th><td><code>bad_request</code></td><td>The body is not valid JSON or NDJSON. Fix and resend.</td></tr>
+        <tr><th scope="row">401</th><td><code>missing_token</code>, <code>invalid_token</code></td><td>Check the header and the token. A revoked token stays revoked.</td></tr>
+        <tr><th scope="row">403</th><td><code>forbidden</code></td><td>The token is valid but lacks the scope, for example an ingest token on <code>/v1/query</code>.</td></tr>
+        <tr><th scope="row">404</th><td><code>not_found</code></td><td>No such route or object.</td></tr>
+        <tr><th scope="row">405</th><td><code>method_not_allowed</code></td><td>The <code>Allow</code> header lists what the route takes.</td></tr>
+        <tr><th scope="row">413</th><td><code>payload_too_large</code></td><td>Split the batch; see <a href="/docs/limits">limits</a>.</td></tr>
+        <tr><th scope="row">429</th><td><code>rate_limited</code></td><td>Wait for <code>Retry-After</code> seconds, then retry.</td></tr>
+        <tr><th scope="row">5xx</th><td><code>internal</code></td><td>Retry with backoff. Batches with an <code>X-Batch-Id</code> are safe to resend.</td></tr>
+      </tbody>
+    </table>
+  </article>
+</div>
+{{end}}

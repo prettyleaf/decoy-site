@@ -1,0 +1,30 @@
+{{define "title"}}Documentation · CHANGEME_BRAND{{end}}
+{{define "bodyclass"}}page-docs{{end}}
+{{define "main"}}
+<div class="docs">
+  {{template "docs-nav" .}}
+  <article class="prose">
+    <h1 class="page-title">{{seg14 "DOCS" 0}}</h1>
+    <p class="lede">CHANGEME_BRAND collects logs and events from your services over HTTPS, keeps them for 30 days and lets your team search them from one dashboard. These pages cover everything a service needs to start sending.</p>
+
+    <h2>How it fits together</h2>
+    <p>Your services send events to an <strong>edge</strong>: a regional endpoint such as <code>CHANGEME_HOST</code>. The edge checks the token, validates each event, acknowledges the batch and writes it to storage in the same region. The dashboard and the Query API read from that storage.</p>
+    <p>An <strong>organisation</strong> holds your team's members. Each organisation has <strong>projects</strong>, usually one per environment or per product, and each project has its own tokens:</p>
+    <ul>
+      <li><strong>Ingest tokens</strong> can only write events. Put them in your services.</li>
+      <li><strong>API tokens</strong> can read and manage the project. Keep them out of anything a browser loads.</li>
+    </ul>
+
+    <h2>Where to start</h2>
+    <ul class="doc-links">
+      <li><a href="/docs/quickstart">Quickstart</a> <span>From a new project to your first event in the dashboard.</span></li>
+      <li><a href="/docs/sending-events">Sending events</a> <span>Event shape, batching, compression, retries and idempotency.</span></li>
+      <li><a href="/docs/api">API reference</a> <span>Every endpoint, its parameters and its errors.</span></li>
+      <li><a href="/docs/limits">Limits and retention</a> <span>Sizes, rates, and how long data stays.</span></li>
+    </ul>
+
+    <h2>Getting help</h2>
+    <p>Write to <a href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a> with your organisation name and, for API errors, the <code>request_id</code> from the response. Current incidents are on the <a href="/status">status page</a>.</p>
+  </article>
+</div>
+{{end}}

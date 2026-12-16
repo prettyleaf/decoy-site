@@ -1,0 +1,65 @@
+{{define "title"}}Changelog · CHANGEME_BRAND{{end}}
+{{define "bodyclass"}}page-changelog{{end}}
+{{define "main"}}
+<div class="changelog">
+  <header class="page-head">
+    <h1 class="page-title">{{seg14 "CHANGELOG" 0}}</h1>
+    <p>What changed in ingest, query and the dashboard. API changes are backwards compatible unless marked.</p>
+  </header>
+  <ol class="releases">
+    <li class="release" id="v2.19.3">
+      <div class="release__meta"><span class="release__v">{{seg7 "2.19.3" 4}}</span><time class="label" datetime="2026-12-09">9 Dec 2026</time></div>
+      <div class="release__body prose">
+        <ul>
+          <li>Batch responses now list rejected events by line number with the reason, instead of a single count.</li>
+          <li>Fixed saved searches with a time zone in the schedule running one hour late after a DST change.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="release" id="v2.19.0">
+      <div class="release__meta"><span class="release__v">{{seg7 "2.19.0" 4}}</span><time class="label" datetime="2026-11-24">24 Nov 2026</time></div>
+      <div class="release__body prose">
+        <h2>Export to NDJSON</h2>
+        <p>Any search can be exported from <strong>Search → Export</strong>. Exports up to 2&nbsp;GB are prepared in the background and emailed as a download link valid for 24 hours.</p>
+        <ul>
+          <li>The Query API accepts relative times such as <code>from=-15m</code>.</li>
+          <li>Ingest tokens can be limited to a list of <code>service</code> values.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="release" id="v2.18.2">
+      <div class="release__meta"><span class="release__v">{{seg7 "2.18.2" 4}}</span><time class="label" datetime="2026-11-03">3 Nov 2026</time></div>
+      <div class="release__body prose">
+        <ul>
+          <li>Nested objects are flattened with dots on ingest, so <code>http.status:502</code> works in filters.</li>
+          <li>The dashboard keeps your last time range per project.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="release" id="v2.18.0">
+      <div class="release__meta"><span class="release__v">{{seg7 "2.18.0" 4}}</span><time class="label" datetime="2026-10-14">14 Oct 2026</time></div>
+      <div class="release__body prose">
+        <h2>Idempotent batches</h2>
+        <p>Send an <code>X-Batch-Id</code> header and the edge answers a repeated batch with the original result for 24 hours. Retrying after a timeout no longer risks duplicates. See <a href="/docs/sending-events#retries">retries</a>.</p>
+      </div>
+    </li>
+    <li class="release" id="v2.17.4">
+      <div class="release__meta"><span class="release__v">{{seg7 "2.17.4" 4}}</span><time class="label" datetime="2026-09-22">22 Sep 2026</time></div>
+      <div class="release__body prose">
+        <ul>
+          <li>Accept time at the edge is down by about a third for batches over 256&nbsp;KiB.</li>
+          <li>Fixed full-text search missing words joined by underscores.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="release" id="v2.17.0">
+      <div class="release__meta"><span class="release__v">{{seg7 "2.17.0" 4}}</span><time class="label" datetime="2026-08-31">31 Aug 2026</time></div>
+      <div class="release__body prose">
+        <h2>Saved search alerts</h2>
+        <p>Saved searches can run every 5, 15 or 60 minutes and email selected members when they return results.</p>
+        <p class="note"><strong>API change:</strong> <code>/api/v1/searches</code> returns <code>schedule</code> as an object instead of a cron string. The old field is available as <code>schedule_cron</code> until 2.20.</p>
+      </div>
+    </li>
+  </ol>
+</div>
+{{end}}

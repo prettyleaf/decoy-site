@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T00:00:00Z",
+  "title": "Design System: CHANGEME_BRAND",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Matte Ground",
+        "canonical": "oklch(14.5% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Black",
+        "canonical": "oklch(16.5% 0.002 17.3)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#626161",
+          "#838282",
+          "#a6a5a5",
+          "#cac9c9",
+          "#efeeee"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Inset Black",
+        "canonical": "oklch(18.5% 0.003 17.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262525",
+          "#434141",
+          "#636161",
+          "#848181",
+          "#a7a4a4",
+          "#cac8c8",
+          "#efeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(23.0% 0.032 29.5)",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2c2321",
+          "#4c3e3c",
+          "#6f5c59",
+          "#947c77",
+          "#b4a09c",
+          "#d5c5c2",
+          "#f7ebe9"
+        ]
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Hairline Lit",
+        "canonical": "oklch(29.4% 0.059 32.0)",
+        "tonalRamp": [
+          "#110907",
+          "#31201d",
+          "#543b36",
+          "#7a5750",
+          "#a2766d",
+          "#c19b93",
+          "#dfc1bb",
+          "#ffe9e4"
+        ]
+      },
+      "ghost": {
+        "role": "neutral",
+        "displayName": "Ghost Segment",
+        "canonical": "oklch(18.8% 0.009 31.2)",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#272424",
+          "#454140",
+          "#65605f",
+          "#87817f",
+          "#a9a3a2",
+          "#ccc8c7",
+          "#f1eeed"
+        ]
+      },
+      "ghost-on-panel": {
+        "role": "neutral",
+        "displayName": "Ghost on Panel",
+        "canonical": "oklch(21.1% 0.010 29.1)",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#272424",
+          "#454140",
+          "#66605e",
+          "#88807f",
+          "#aaa3a2",
+          "#cdc8c7",
+          "#f1eded"
+        ]
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "LED Red",
+        "canonical": "oklch(65.4% 0.232 28.7)",
+        "tonalRamp": [
+          "#1e0101",
+          "#4b0403",
+          "#7e0c09",
+          "#b51612",
+          "#ec2720",
+          "#fe7565",
+          "#fcb4aa",
+          "#fee9e6"
+        ]
+      },
+      "red-soft": {
+        "role": "primary",
+        "displayName": "Soft LED Red",
+        "canonical": "oklch(70.8% 0.184 27.0)",
+        "tonalRamp": [
+          "#1b0303",
+          "#45100d",
+          "#73211d",
+          "#a6342e",
+          "#da4942",
+          "#f37d72",
+          "#fdb4ab",
+          "#fee9e6"
+        ]
+      },
+      "red-deep": {
+        "role": "primary",
+        "displayName": "Unlit Filament Red",
+        "canonical": "oklch(42.6% 0.150 28.5)",
+        "tonalRamp": [
+          "#180504",
+          "#401611",
+          "#6c2a23",
+          "#9b4037",
+          "#cc594d",
+          "#e6877a",
+          "#fbb5aa",
+          "#fee9e6"
+        ]
+      },
+      "red-wash": {
+        "role": "primary",
+        "displayName": "Red Wash",
+        "canonical": "rgba(255, 59, 48, 0.08)",
+        "tonalRamp": [
+          "#1e0101",
+          "#4b0403",
+          "#7e0c09",
+          "#b51612",
+          "#ec2720",
+          "#fe7565",
+          "#fcb4aa",
+          "#fee9e6"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Scoreboard Green",
+        "canonical": "oklch(79.1% 0.225 148.6)",
+        "tonalRamp": [
+          "#001002",
+          "#032e10",
+          "#095020",
+          "#127532",
+          "#229b48",
+          "#3bc361",
+          "#86e297",
+          "#cbfed1"
+        ]
+      },
+      "green-ghost": {
+        "role": "secondary",
+        "displayName": "Green Ghost",
+        "canonical": "oklch(23.1% 0.034 154.9)",
+        "tonalRamp": [
+          "#080c0a",
+          "#1f2722",
+          "#39463d",
+          "#55665a",
+          "#73897a",
+          "#98aa9e",
+          "#bfcdc3",
+          "#e7f1ea"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Signal Amber",
+        "canonical": "oklch(82.0% 0.171 78.5)",
+        "tonalRamp": [
+          "#120900",
+          "#332101",
+          "#583c03",
+          "#805906",
+          "#a97814",
+          "#d3992c",
+          "#eec179",
+          "#ffeccf"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "oklch(90.9% 0.014 78.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272522",
+          "#45413d",
+          "#65615a",
+          "#878179",
+          "#a9a49e",
+          "#ccc9c3",
+          "#f1eeea"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Dim Paper",
+        "canonical": "oklch(71.3% 0.017 73.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#46413c",
+          "#666059",
+          "#898178",
+          "#aaa49c",
+          "#cdc8c2",
+          "#f1eee9"
+        ]
+      },
+      "text-3": {
+        "role": "neutral",
+        "displayName": "Faint Paper",
+        "canonical": "oklch(61.1% 0.018 73.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#46413c",
+          "#666058",
+          "#898177",
+          "#aba49c",
+          "#cdc8c2",
+          "#f1eee9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Segment Display",
+        "purpose": "Hero and closing headlines, page titles, status headline, error code (DSEG14)."
+      },
+      "headline": {
+        "displayName": "Segment Headline",
+        "purpose": "Section headings on home, status and error pages."
+      },
+      "numeral": {
+        "displayName": "Seven-Segment Numeral",
+        "purpose": "Every live or tabular number, versions, step and annotation numbers (DSEG7)."
+      },
+      "title": {
+        "displayName": "Prose Title",
+        "purpose": "Headings inside docs, changelog and incident content (Barlow)."
+      },
+      "body": {
+        "displayName": "Reading Body",
+        "purpose": "Prose and panel paragraphs, 70ch max in docs and legal."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Hero line, code, tables, inputs, docs nav."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, nav links, sign-in cell; uppercase."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions for data, fields, cells and definition terms; uppercase; never an eyebrow."
+      }
+    },
+    "shadows": [
+      {
+        "name": "segment-glow",
+        "value": "0 0 0.18em rgba(255, 59, 48, 0.45), 0 0 0.04em rgba(255, 110, 96, 0.6)",
+        "purpose": "text-shadow on lit red segments; green/amber states use 0 0 0.18em at 0.4 alpha in their hue."
+      },
+      {
+        "name": "brandmark-glow",
+        "value": "0 0 0.25em rgba(255, 59, 48, 0.35)",
+        "purpose": "text-shadow on the segment wordmark (no ghost cells)."
+      },
+      {
+        "name": "lit-button-lift",
+        "value": "0 2px 6px rgba(0, 0, 0, 0.5)",
+        "purpose": "Filled red button at rest; hover 0 4px 12px rgba(0, 0, 0, 0.6)."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(255, 59, 48, 0.18)",
+        "purpose": "Focused inputs, with a red border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "duration-field",
+        "value": "140ms",
+        "purpose": "Input border and halo."
+      },
+      {
+        "name": "duration-control",
+        "value": "160ms",
+        "purpose": "Button colour, border and shadow."
+      },
+      {
+        "name": "duration-nudge",
+        "value": "200ms",
+        "purpose": "Arrow translateX(3px) on link hover."
+      },
+      {
+        "name": "segment-swap",
+        "value": "1000ms interval, instant",
+        "purpose": "Live readouts replace lit and ghost layers once a second; never tweened."
+      },
+      {
+        "name": "blink",
+        "value": "opacity 1 to 0.12, steps(1, end)",
+        "purpose": "404 Err blinks at 1s infinitely; a refused form status blinks at 0.5s, 4 iterations."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition: none",
+        "purpose": "Under prefers-reduced-motion everything is static."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1080px"
+      },
+      {
+        "name": "tablet",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "620px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Lit Button",
+      "kind": "button",
+      "refersTo": "button-lit",
+      "description": "Primary action cell: red fill, dark text, play glyph.",
+      "html": "<a class=\"ds-btn ds-btn--lit\" href=\"#\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M4 2.5v11L13 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"miter\"/></svg><span>Request access</span></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; font: 600 13px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease); } .ds-btn:hover { color: var(--red-soft); border-color: var(--red); } .ds-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-btn:active { transform: translateY(1px); } .ds-btn--lit { color: #0a0a0a; border-color: var(--red); background: var(--red); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); } .ds-btn.ds-btn--lit:hover { background: var(--red-soft); border-color: var(--red-soft); color: #0a0a0a; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6); }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action cell: transparent fill, hairline border, red on hover.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Read the docs</a>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; font: 600 13px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease); } .ds-btn-line:hover { color: var(--red-soft); border-color: var(--red); } .ds-btn-line:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-btn-line:active { transform: translateY(1px); } .ds-btn-line { background: transparent; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Mono input well with a label-style caption; red border and halo on focus.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"ds-email\">Work email</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" placeholder=\"you@team.dev\"></div>",
+      "css": ".ds-field { display: grid; gap: 8px; } .ds-field__label { font: 600 11.5px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); } .ds-input { width: 100%; min-height: 48px; padding: 12px 14px; font: 400 16px/1.4 var(--f-mono); color: var(--text); background: #070707; border: 1px solid var(--line-2); border-radius: 3px; transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease); } .ds-input::placeholder { color: var(--text-3); } .ds-input:hover { border-color: #5e2a22; } .ds-input:focus, .ds-input:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.18); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky bar: segment wordmark, mono uppercase links, current page in red with an underline, sign-in cell.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-bar__brand\" href=\"#\"><span class=\"ds-mark\">CHANGEME</span></a><nav class=\"ds-bar__nav\"><a href=\"#\" aria-current=\"page\">Docs</a><a href=\"#\">Status</a><a href=\"#\">Changelog</a><a href=\"#\">Contact</a><a class=\"ds-bar__signin\" href=\"#\">Sign in</a></nav></header>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 28px; padding: 18px 24px; border-bottom: 1px solid var(--line); background: rgba(10, 10, 10, 0.94); } .ds-bar__brand { text-decoration: none; } .ds-mark { font: 700 20px/1 var(--f-seg14); letter-spacing: 0.04em; color: var(--red); text-shadow: 0 0 0.25em rgba(255, 59, 48, 0.35); } .ds-bar__nav { margin-left: auto; display: flex; align-items: center; gap: 30px; } .ds-bar__nav a { font: 600 12.5px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text-2); padding: 6px 0; border-bottom: 1px solid transparent; } .ds-bar__nav a:hover { color: var(--text); } .ds-bar__nav a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-bar__nav a[aria-current=\"page\"] { color: var(--red); border-bottom-color: var(--red); } .ds-bar__nav .ds-bar__signin { min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--radius); color: var(--text); } .ds-bar__nav .ds-bar__signin:hover { color: var(--red-soft); border-color: var(--red); }"
+    },
+    {
+      "name": "Segment Readout",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature: a labelled panel cell with a fixed-width segment numeral, ghost cells behind lit digits.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel__head\"><span class=\"ds-label\">Edge CHANGEME_REGION</span><span class=\"ds-label ds-label--dim\">CHANGEME_HOST</span></div><span class=\"ds-label\">Events accepted per second</span><span class=\"ds-seg ds-seg--7 ds-big\"><span class=\"ds-seg__ghost\">88888</span><span class=\"ds-seg__lit\">!1507</span></span><div class=\"ds-inset\"><span class=\"ds-label\">Accept time, median</span><span><span class=\"ds-seg ds-seg--7 ds-mid\"><span class=\"ds-seg__ghost\">888</span><span class=\"ds-seg__lit\">!12</span></span><span class=\"ds-unit\">ms</span></span></div></div>",
+      "css": ".ds-seg { display: inline-grid; white-space: nowrap; line-height: 1; font-weight: 700; letter-spacing: 0.04em; } .ds-seg > span { grid-area: 1 / 1; } .ds-seg--7 { font-family: var(--f-seg7); } .ds-seg--14 { font-family: var(--f-seg14); } .ds-seg__ghost { color: var(--ghost-on-panel); } .ds-seg__lit { color: var(--red); text-shadow: 0 0 0.18em rgba(255, 59, 48, 0.45), 0 0 0.04em rgba(255, 110, 96, 0.6); } .ds-label { font: 600 11.5px/1.3 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-soft); } .ds-label--dim { color: var(--text-3); } .ds-panel { display: grid; gap: 16px; padding: 22px 24px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); } .ds-panel__head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); } .ds-big { font-size: 72px; } .ds-mid { font-size: 34px; } .ds-inset { display: grid; gap: 10px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; } .ds-unit { font: 600 12px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); margin-left: 0.5em; }"
+    },
+    {
+      "name": "Component State Row",
+      "kind": "custom",
+      "refersTo": "readout-inset",
+      "description": "Hairline row with a mono label and a green segment OK; green only because a state is reported.",
+      "html": "<ul class=\"ds-rows\"><li><span>Ingest API</span><span class=\"ds-seg ds-seg--14 ds-ok\"><span class=\"ds-seg__ghost\">~~</span><span class=\"ds-seg__lit\">OK</span></span></li><li><span>Query API</span><span class=\"ds-seg ds-seg--14 ds-ok\"><span class=\"ds-seg__ghost\">~~</span><span class=\"ds-seg__lit\">OK</span></span></li></ul>",
+      "css": ".ds-seg { display: inline-grid; white-space: nowrap; line-height: 1; font-weight: 700; letter-spacing: 0.04em; } .ds-seg > span { grid-area: 1 / 1; } .ds-seg--7 { font-family: var(--f-seg7); } .ds-seg--14 { font-family: var(--f-seg14); } .ds-seg__ghost { color: var(--ghost-on-panel); } .ds-seg__lit { color: var(--red); text-shadow: 0 0 0.18em rgba(255, 59, 48, 0.45), 0 0 0.04em rgba(255, 110, 96, 0.6); } .ds-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ds-rows li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 3px; font: 600 12px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); } .ds-rows .ds-seg { font-size: 22px; } .ds-ok .ds-seg__lit { color: var(--green); text-shadow: 0 0 0.18em rgba(0, 224, 96, 0.4); } .ds-ok .ds-seg__ghost { color: var(--green-ghost); }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "chip",
+      "refersTo": "label",
+      "description": "Mono uppercase inline action with an arrow that nudges on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">Batching, gzip and retries <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-soft); text-decoration: none; } .ds-link:hover { color: var(--red); } .ds-link:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-link svg { transition: transform 200ms var(--ease); } .ds-link:hover svg { transform: translateX(3px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Front Panel",
+    "overview": "**Creative North Star: \"The Front Panel\"**\n\nThe site is the edge's own instrument face. A matte black chassis carries hairline dark-red cell borders, and every number and headline is set in a segment alphabet that is lit in LED red against the faint unlit segments behind it. Nothing on the page pretends to be a marketing page: the hero is a readout, the sections are labelled cells, the table is a ledger of digits. Density is that of a rack panel, quiet and evenly spaced, with the light coming from the type itself rather than from surfaces.\n\nThree voices share the work. Segment faces (DSEG14 for words, DSEG7 for digits) are the display. JetBrains Mono, uppercase and tracked, labels cells, sets controls, the hero line, code and tabular numbers. Barlow Semi Condensed carries reading prose, because mono at reading length is costume, not information. Colour is almost entirely red on black; green and amber appear only when a component reports its state.\n\nMotion is the motion of a display, not of a web page: values swap in place once a second, errors blink like an unset clock, nothing slides or fades in.",
+    "keyCharacteristics": [
+      "Matte black ground with 1px dark-red hairline cells and small 2-4px corners.",
+      "Segment display type with ghost cells behind every lit character.",
+      "LED red as the single lit voice; green and amber reserved for state.",
+      "Mono uppercase labels and controls; condensed sans for prose.",
+      "Depth from emitted light (text glow), not from raised surfaces.",
+      "Instant swaps and stepped blinks; no tweened motion."
+    ],
+    "rules": [
+      {
+        "name": "The Lit Voice Rule",
+        "body": "Red is the only colour that means \"on, current, or act here\". It is never used as a decorative tint on a surface larger than a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The State-Only Rule",
+        "body": "Green means healthy and amber means degraded. Neither appears without a state behind it, and severity is also carried by weight and size, never by colour alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Prose Steps Aside Rule",
+        "body": "Labels, controls, code and numbers are mono or segment; anything read as sentences at length is Barlow. Docs-prose h2s stay in Barlow too.",
+        "section": "typography"
+      },
+      {
+        "name": "The Caption, Not Kicker Rule",
+        "body": "A label names the datum, field or cell it sits on. It is never placed as an eyebrow above a headline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Source Rule",
+        "body": "Light comes from lit characters, not from surfaces. Panels never glow and never float.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hairline Cell Rule",
+        "body": "Every container is a 1px dark-red outlined cell with a 2-4px corner. No pills, no large radii, no borderless floating cards.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** render every number and display headline through the segment helper with an explicit cell count, so ghost cells sit behind it.",
+      "**Do** keep red as the single lit voice and use green (#00e060) and amber (#ffb400) only for reported state.",
+      "**Do** caption data, fields and cells with the mono uppercase label (11.5px, 0.14em tracking).",
+      "**Do** set reading prose in Barlow Semi Condensed at 18px/1.55 within 70ch.",
+      "**Do** build containers as 1px hairline cells with 2-4px corners on panel black.",
+      "**Do** change values by instant swap and signal errors with a stepped blink; show static values under reduced motion."
+    ],
+    "donts": [
+      "**Don't** tween, slide or fade numbers; segment displays switch, they do not move.",
+      "**Don't** put glow, gradients or drop shadows on panels; light belongs to lit characters.",
+      "**Don't** use green or amber decoratively, or signal severity with colour alone.",
+      "**Don't** set long prose in mono or in a segment face.",
+      "**Don't** place a label as an eyebrow above a headline.",
+      "**Don't** use the filament red (#8f1d17) for text that has to be read."
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{{define "docs-nav"}}
+<nav class="docs__nav" aria-label="Documentation">
+  <h2 class="label">Documentation</h2>
+  <a href="/docs/"{{if eq .Path "/docs/"}} aria-current="page"{{end}}>Overview</a>
+  <a href="/docs/quickstart"{{if eq .Path "/docs/quickstart"}} aria-current="page"{{end}}>Quickstart</a>
+  <a href="/docs/sending-events"{{if eq .Path "/docs/sending-events"}} aria-current="page"{{end}}>Sending events</a>
+  <a href="/docs/api"{{if eq .Path "/docs/api"}} aria-current="page"{{end}}>API reference</a>
+  <a href="/docs/limits"{{if eq .Path "/docs/limits"}} aria-current="page"{{end}}>Limits and retention</a>
+  <h2 class="label">Elsewhere</h2>
+  <a href="/status">Status</a>
+  <a href="/changelog">Changelog</a>
+  <a href="/contact">Support</a>
+</nav>
+{{end}}

@@ -1,0 +1,21 @@
+{{define "title"}}{{.StatusTitle}} · CHANGEME_BRAND{{end}}
+{{define "bodyclass"}}page-error{{end}}
+{{define "main"}}
+<section class="err">
+  <div class="err__display" aria-hidden="true">
+    <span class="err__err">{{seg7 "Err" 3}}</span>
+    <span class="err__code">{{seg7 .Status 3}}</span>
+  </div>
+  <h1 class="err__title h2--seg">{{seg14 .StatusTitle 0}}</h1>
+  {{if eq .Status 405}}
+  <p>This address does not accept that kind of request.</p>
+  {{else}}
+  <p>Nothing lives at <code>{{.Path}}</code>. It may have moved, or the link has a typo.</p>
+  {{end}}
+  <div class="actions">
+    <a class="btn btn--lit" href="/">{{template "icon-play"}}<span>Home</span></a>
+    <a class="btn btn--line" href="/docs/">Docs</a>
+    <a class="btn btn--line" href="/status">Status</a>
+  </div>
+</section>
+{{end}}

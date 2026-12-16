@@ -1,0 +1,46 @@
+{{define "title"}}Status · CHANGEME_BRAND{{end}}
+{{define "description"}}Current status and 90-day history of CHANGEME_BRAND ingest, query and dashboard at the CHANGEME_CITY edge.{{end}}
+{{define "bodyclass"}}page-status{{end}}
+{{define "main"}}
+<section class="status-head">
+  <div>
+    <h1 class="status-head__title"><span class="state state--ok">{{seg14 "OPERATIONAL" 0}}</span></h1>
+    <p>All systems operational at the CHANGEME_CITY edge. Checked {{hhmm .Now}} UTC, {{date .Now}}.</p>
+  </div>
+  <p class="status-head__feed label"><a href="/api/v1/status">JSON feed</a></p>
+</section>
+
+<section class="components" aria-labelledby="comp-title">
+  <h2 class="vh" id="comp-title">Components</h2>
+  {{range .Components}}
+  <div class="component">
+    <div class="component__head">
+      <h3>{{.Name}}</h3>
+      <span class="component__uptime state {{if lt .Uptime 99.95}}state--warn{{else}}state--ok{{end}}"><span class="label">90 days</span> {{seg7 (pct .Uptime 2) 5}}<span class="unit">%</span></span>
+    </div>
+    <ol class="cells" aria-label="{{.Name}}, last 90 days">
+      {{range .Days}}<li class="cell cell--{{.Level}}" title="{{date .Date}}: {{if eq .Level "ok"}}no incidents{{else}}{{.Level}} incident, {{.Minutes}} min{{end}}"><span class="vh">{{date .Date}}: {{if eq .Level "ok"}}no incidents{{else}}{{.Level}} incident, {{.Minutes}} minutes{{end}}</span></li>{{end}}
+    </ol>
+    <div class="cells__scale label label--dim"><span>90 days ago</span><span>Today</span></div>
+  </div>
+  {{end}}
+</section>
+
+<section class="incidents" aria-labelledby="inc-title">
+  <h2 class="h2 h2--seg" id="inc-title">{{seg14 "PAST INCIDENTS" 0}}</h2>
+  {{$d := .}}
+  {{range .Incidents}}
+  <article class="incident incident--{{.Impact}}">
+    <header class="incident__head">
+      <h3>{{.Title}}</h3>
+      <p class="label">{{if eq .Impact "major"}}Major{{else}}Minor{{end}} · {{$d.ComponentName .Component}} · {{date .Started}}, {{hhmm .Started}}–{{hhmm .Resolved}} UTC · {{dur .Duration}}</p>
+    </header>
+    <ol class="incident__updates">
+      {{range .Updates}}<li><span class="label">{{.Status}} <time datetime="{{iso .At}}">{{hhmm .At}}</time></span><p>{{.Body}}</p></li>{{end}}
+    </ol>
+  </article>
+  {{else}}
+  <p class="incidents__none">No incidents in the last 90 days.</p>
+  {{end}}
+</section>
+{{end}}

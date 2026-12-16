@@ -1,0 +1,53 @@
+{{define "title"}}Quickstart · CHANGEME_BRAND docs{{end}}
+{{define "bodyclass"}}page-docs{{end}}
+{{define "main"}}
+<div class="docs">
+  {{template "docs-nav" .}}
+  <article class="prose">
+    <h1 class="page-title">{{seg14 "QUICKSTART" 0}}</h1>
+    <p class="lede">Four steps from an invitation to your first event in the dashboard. Each step changes one line.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step__n">{{seg7 "1" 1}}</span>
+        <div class="step__body">
+          <h2>Create a project</h2>
+          <p>Sign in at <a href="/login">CHANGEME_HOST/login</a> with the address your invitation went to. Under <strong>Projects</strong>, choose <strong>New project</strong> and pick this edge, <code>CHANGEME_REGION</code>. The region cannot be changed later.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step__n">{{seg7 "2" 1}}</span>
+        <div class="step__body">
+          <h2>Make an ingest token</h2>
+          <p>In the project, open <strong>Settings → Tokens</strong> and create an ingest token. It is shown once. Export it where your service runs:</p>
+<pre><code>export INGEST_TOKEN=ek_live_••••••••••••••••••••••••••••••••</code></pre>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step__n">{{seg7 "3" 1}}</span>
+        <div class="step__body">
+          <h2>Send one event</h2>
+          <p>Only the URL changes between regions:</p>
+<pre><code>curl https://CHANGEME_HOST/v1/events \
+  -H "Authorization: Bearer $INGEST_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"level":"info","service":"checkout","msg":"hello"}'</code></pre>
+          <p>A <code>202 Accepted</code> with <code>{"accepted": 1}</code> means the event is stored. A <code>401</code> means the token is wrong or was revoked; see <a href="/docs/api#errors">errors</a>.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step__n">{{seg7 "4" 1}}</span>
+        <div class="step__body">
+          <h2>Find it in the dashboard</h2>
+          <p>Open <strong>Search</strong> and filter on the service you sent:</p>
+<pre><code>service:checkout level:info</code></pre>
+          <p>Events are searchable within about two seconds of the <code>202</code>.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Next</h2>
+    <p>Send from your application rather than <code>curl</code>: <a href="/docs/sending-events">Sending events</a> covers batching, compression and safe retries, with examples in Python, Go and Node.js.</p>
+  </article>
+</div>
+{{end}}

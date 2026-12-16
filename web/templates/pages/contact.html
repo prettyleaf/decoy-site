@@ -1,0 +1,65 @@
+{{define "title"}}Contact and access · CHANGEME_BRAND{{end}}
+{{define "bodyclass"}}page-contact{{end}}
+{{define "main"}}
+<div class="contact">
+  <section class="contact__info">
+    <h1 class="page-title">{{seg14 "CONTACT" 0}}</h1>
+    <p class="lede">CHANGEME_BRAND is open by invitation while we add capacity. We review requests every week and reply when we can offer a slot.</p>
+    <dl class="contact__list">
+      <div><dt class="label">Access and sales</dt><dd><a href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a></dd></div>
+      <div><dt class="label">Support</dt><dd>The same address, with your organisation name. We answer within one working day.</dd></div>
+      <div><dt class="label">Security</dt><dd>See <a href="/.well-known/security.txt">security.txt</a>. Please do not test against other customers' data.</dd></div>
+      <div><dt class="label">Company</dt><dd>CHANGEME_COMPANY</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel contact__form" id="access" aria-labelledby="access-title">
+    <h2 class="label" id="access-title">Request access</h2>
+    <div class="form-done"{{if not (and .Form (eq .Form.Kind "ok"))}} hidden{{end}} data-form-done>
+      <span class="state state--ok">{{seg14 "SENT" 0}}</span>
+      <p data-form-done-text>{{with .Form}}{{.Message}}{{end}}</p>
+    </div>
+    <form method="post" action="/contact#access" class="form" data-form{{if and .Form (eq .Form.Kind "ok")}} hidden{{end}}>
+      <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+      <div class="form__row">
+        <div class="field{{if .FieldError "name"}} field--error{{end}}">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" value="{{.FieldValue "name"}}"{{if .FieldError "name"}} aria-invalid="true" aria-describedby="name-err"{{end}}>
+          {{with .FieldError "name"}}<p class="field__err" id="name-err">{{.}}</p>{{end}}
+        </div>
+        <div class="field{{if .FieldError "email"}} field--error{{end}}">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" value="{{.FieldValue "email"}}"{{if .FieldError "email"}} aria-invalid="true" aria-describedby="email-err"{{end}}>
+          {{with .FieldError "email"}}<p class="field__err" id="email-err">{{.}}</p>{{end}}
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="field{{if .FieldError "company"}} field--error{{end}}">
+          <label for="company">Team or company</label>
+          <input id="company" name="company" type="text" autocomplete="organization" required maxlength="120" value="{{.FieldValue "company"}}"{{if .FieldError "company"}} aria-invalid="true" aria-describedby="company-err"{{end}}>
+          {{with .FieldError "company"}}<p class="field__err" id="company-err">{{.}}</p>{{end}}
+        </div>
+        <div class="field{{if .FieldError "volume"}} field--error{{end}}">
+          <label for="volume">Events per day</label>
+          {{$v := .FieldValue "volume"}}
+          <select id="volume" name="volume" required{{if .FieldError "volume"}} aria-invalid="true" aria-describedby="volume-err"{{end}}>
+            <option value=""{{if eq $v ""}} selected{{end}} disabled>Choose a range</option>
+            <option value="lt1m"{{if eq $v "lt1m"}} selected{{end}}>Under 1 million</option>
+            <option value="1m-10m"{{if eq $v "1m-10m"}} selected{{end}}>1 to 10 million</option>
+            <option value="10m-100m"{{if eq $v "10m-100m"}} selected{{end}}>10 to 100 million</option>
+            <option value="gt100m"{{if eq $v "gt100m"}} selected{{end}}>Over 100 million</option>
+          </select>
+          {{with .FieldError "volume"}}<p class="field__err" id="volume-err">{{.}}</p>{{end}}
+        </div>
+      </div>
+      <div class="field{{if .FieldError "message"}} field--error{{end}}">
+        <label for="message">What will you send? <span class="optional">Optional</span></label>
+        <textarea id="message" name="message" rows="4" maxlength="2000"{{if .FieldError "message"}} aria-invalid="true" aria-describedby="message-err"{{end}}>{{.FieldValue "message"}}</textarea>
+        {{with .FieldError "message"}}<p class="field__err" id="message-err">{{.}}</p>{{end}}
+      </div>
+      {{template "form-status" .}}
+      <button class="btn btn--lit" type="submit">{{template "icon-play"}}<span>Send request</span></button>
+    </form>
+  </section>
+</div>
+{{end}}
