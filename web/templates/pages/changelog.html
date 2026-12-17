@@ -1,65 +1,61 @@
 {{define "title"}}Changelog · CHANGEME_BRAND{{end}}
-{{define "bodyclass"}}page-changelog{{end}}
 {{define "main"}}
-<div class="changelog">
-  <header class="page-head">
-    <h1 class="page-title">{{seg14 "CHANGELOG" 0}}</h1>
-    <p>What changed in ingest, query and the dashboard. API changes are backwards compatible unless marked.</p>
+<div class="wrap">
+  <header class="pagehead">
+    <h1>Changelog</h1>
+    <p>What changed on the mirror and in the dashboard. Breaking changes are announced by email to organisation owners two weeks ahead.</p>
   </header>
-  <ol class="releases">
-    <li class="release" id="v2.19.3">
-      <div class="release__meta"><span class="release__v">{{seg7 "2.19.3" 4}}</span><time class="label" datetime="2026-12-09">9 Dec 2026</time></div>
-      <div class="release__body prose">
+  <div class="log">
+    <article class="entry">
+      <div class="entry__when"><time datetime="2026-12-09">9 December 2026</time><span>1.31.0</span></div>
+      <div><h2>Block versions across the organisation</h2>
         <ul>
-          <li>Batch responses now list rejected events by line number with the reason, instead of a single count.</li>
-          <li>Fixed saved searches with a time zone in the schedule running one hour late after a DST change.</li>
-        </ul>
-      </div>
-    </li>
-    <li class="release" id="v2.19.0">
-      <div class="release__meta"><span class="release__v">{{seg7 "2.19.0" 4}}</span><time class="label" datetime="2026-11-24">24 Nov 2026</time></div>
-      <div class="release__body prose">
-        <h2>Export to NDJSON</h2>
-        <p>Any search can be exported from <strong>Search → Export</strong>. Exports up to 2&nbsp;GB are prepared in the background and emailed as a download link valid for 24 hours.</p>
+          <li><span class="tag tag--added">Added</span><span>Pins can now block a version as well as pin one. Blocked versions answer 403 with the reason you gave.</span></li>
+          <li><span class="tag tag--added">Added</span><span><code>POST /api/v1/pins</code> and <code>DELETE /api/v1/pins</code>.</span></li>
+          <li><span class="tag tag--fixed">Fixed</span><span>uv could not resolve packages whose names differ only in case from the normalised name.</span></li>
+        </ul></div>
+    </article>
+    <article class="entry">
+      <div class="entry__when"><time datetime="2026-11-24">24 November 2026</time><span>1.30.2</span></div>
+      <div><h2>Faster first pulls for large images</h2>
         <ul>
-          <li>The Query API accepts relative times such as <code>from=-15m</code>.</li>
-          <li>Ingest tokens can be limited to a list of <code>service</code> values.</li>
-        </ul>
-      </div>
-    </li>
-    <li class="release" id="v2.18.2">
-      <div class="release__meta"><span class="release__v">{{seg7 "2.18.2" 4}}</span><time class="label" datetime="2026-11-03">3 Nov 2026</time></div>
-      <div class="release__body prose">
+          <li><span class="tag tag--changed">Changed</span><span>Image layers are streamed to the client while the mirror is still fetching them, instead of after.</span></li>
+          <li><span class="tag tag--fixed">Fixed</span><span>Multi-arch indexes from quay.io lost their annotations.</span></li>
+        </ul></div>
+    </article>
+    <article class="entry">
+      <div class="entry__when"><time datetime="2026-11-05">5 November 2026</time><span>1.30.0</span></div>
+      <div><h2>Audit log export</h2>
         <ul>
-          <li>Nested objects are flattened with dots on ingest, so <code>http.status:502</code> works in filters.</li>
-          <li>The dashboard keeps your last time range per project.</li>
-        </ul>
-      </div>
-    </li>
-    <li class="release" id="v2.18.0">
-      <div class="release__meta"><span class="release__v">{{seg7 "2.18.0" 4}}</span><time class="label" datetime="2026-10-14">14 Oct 2026</time></div>
-      <div class="release__body prose">
-        <h2>Idempotent batches</h2>
-        <p>Send an <code>X-Batch-Id</code> header and the edge answers a repeated batch with the original result for 24 hours. Retrying after a timeout no longer risks duplicates. See <a href="/docs/sending-events#retries">retries</a>.</p>
-      </div>
-    </li>
-    <li class="release" id="v2.17.4">
-      <div class="release__meta"><span class="release__v">{{seg7 "2.17.4" 4}}</span><time class="label" datetime="2026-09-22">22 Sep 2026</time></div>
-      <div class="release__body prose">
+          <li><span class="tag tag--added">Added</span><span>Daily export of the audit log to an S3-compatible bucket you own.</span></li>
+          <li><span class="tag tag--added">Added</span><span>The audit log records which token fetched each artifact.</span></li>
+          <li><span class="tag tag--changed">Changed</span><span>Tokens now default to 90 days instead of no expiry. Existing tokens keep their settings.</span></li>
+        </ul></div>
+    </article>
+    <article class="entry">
+      <div class="entry__when"><time datetime="2026-10-14">14 October 2026</time><span>1.29.0</span></div>
+      <div><h2>GOAUTH support</h2>
         <ul>
-          <li>Accept time at the edge is down by about a third for batches over 256&nbsp;KiB.</li>
-          <li>Fixed full-text search missing words joined by underscores.</li>
-        </ul>
-      </div>
-    </li>
-    <li class="release" id="v2.17.0">
-      <div class="release__meta"><span class="release__v">{{seg7 "2.17.0" 4}}</span><time class="label" datetime="2026-08-31">31 Aug 2026</time></div>
-      <div class="release__body prose">
-        <h2>Saved search alerts</h2>
-        <p>Saved searches can run every 5, 15 or 60 minutes and email selected members when they return results.</p>
-        <p class="note"><strong>API change:</strong> <code>/api/v1/searches</code> returns <code>schedule</code> as an object instead of a cron string. The old field is available as <code>schedule_cron</code> until 2.20.</p>
-      </div>
-    </li>
-  </ol>
+          <li><span class="tag tag--added">Added</span><span>The Go proxy accepts credentials sent through <code>GOAUTH=netrc</code>.</span></li>
+          <li><span class="tag tag--fixed">Fixed</span><span>Module zips over 200 MB timed out on first fetch.</span></li>
+        </ul></div>
+    </article>
+    <article class="entry">
+      <div class="entry__when"><time datetime="2026-09-22">22 September 2026</time><span>1.28.1</span></div>
+      <div><h2>PEP 691 JSON index</h2>
+        <ul>
+          <li><span class="tag tag--added">Added</span><span>The PyPI index answers <code>application/vnd.pypi.simple.v1+json</code> when asked.</span></li>
+          <li><span class="tag tag--fixed">Fixed</span><span>Yanked files were listed without their <code>data-yanked</code> reason.</span></li>
+        </ul></div>
+    </article>
+    <article class="entry">
+      <div class="entry__when"><time datetime="2026-08-30">30 August 2026</time><span>1.28.0</span></div>
+      <div><h2>Read + pin tokens</h2>
+        <ul>
+          <li><span class="tag tag--added">Added</span><span>A token type for release tooling that can pin versions but not manage members.</span></li>
+          <li><span class="tag tag--changed">Changed</span><span>The dashboard groups fetches by project when a project tag is set on the token.</span></li>
+        </ul></div>
+    </article>
+  </div>
 </div>
 {{end}}

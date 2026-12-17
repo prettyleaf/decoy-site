@@ -1,0 +1,29 @@
+{{define "title"}}npm, pnpm and Yarn · CHANGEME_BRAND docs{{end}}
+{{define "main"}}
+<div class="wrap docs">
+  {{template "docs-nav" .}}
+  <article class="prose">
+    <h1>npm, pnpm and Yarn</h1>
+    <p class="lead">The mirror serves the npm registry protocol at <code>https://CHANGEME_HOST/npm/</code>, including scoped packages, dist-tags and the abbreviated metadata format.</p>
+    <h2>npm and pnpm</h2>
+    <p>Both read <code>.npmrc</code>. Put it in the project for one repository, or in your home directory for every project:</p>
+    <div class="code"><div class="code__head"><span>.npmrc</span>{{template "copybtn" "#npm-1"}}</div><pre id="npm-1">registry=https://CHANGEME_HOST/npm/
+//CHANGEME_HOST/npm/:_authToken=${MIRROR_TOKEN}</pre></div>
+    <h2>Yarn (Berry)</h2>
+    <div class="code"><div class="code__head"><span>.yarnrc.yml</span>{{template "copybtn" "#npm-2"}}</div><pre id="npm-2">npmRegistryServer: "https://CHANGEME_HOST/npm/"
+npmAuthToken: "${MIRROR_TOKEN}"</pre></div>
+    <h2>Private scopes</h2>
+    <p>Packages under a scope that is not on the public registry keep their own registry. The mirror only follows registry.npmjs.org:</p>
+    <div class="code"><div class="code__head"><span>.npmrc</span></div><pre>@your-company:registry=https://npm.your-company.example/</pre></div>
+    <h2>Checking the setup</h2>
+    <ul>
+      <li><code>npm ping</code> answers <code>PONG</code> from the mirror without a token.</li>
+      <li><code>npm whoami</code> prints the token's name when the token is valid.</li>
+      <li>A <code>401</code> with <code>authentication required</code> means the token is missing for this host: check the <code>//CHANGEME_HOST/npm/</code> line.</li>
+    </ul>
+    <h2>Unpublished and deprecated versions</h2>
+    <p>A version the mirror has served stays installable after it is unpublished upstream. Deprecation notices are passed through unchanged.</p>
+    <nav class="docs__pager" aria-label="Previous and next page"><a href="/docs/tokens"><span>Previous</span>Access tokens</a><a href="/docs/pypi"><span>Next</span>pip, uv and Poetry</a></nav>
+  </article>
+</div>
+{{end}}

@@ -1,28 +1,24 @@
-{{define "title"}}Privacy · CHANGEME_BRAND{{end}}
-{{define "bodyclass"}}page-legal{{end}}
+{{define "title"}}Privacy notice · CHANGEME_BRAND{{end}}
 {{define "main"}}
-<article class="prose legal">
-  <h1 class="page-title">{{seg14 "PRIVACY" 0}}</h1>
-  <p class="lede">Effective 1 September 2026. This notice covers this website and the CHANGEME_BRAND service operated by CHANGEME_COMPANY.</p>
-
-  <h2>What we collect</h2>
-  <ul>
-    <li><strong>Account data:</strong> name, email address, organisation and role of people invited to the service.</li>
-    <li><strong>Customer data:</strong> the logs and events your services send. We process it only to store it, index it and show it back to your organisation.</li>
-    <li><strong>Access requests:</strong> what you enter in the request form, kept until we decide on the request and for at most 12 months.</li>
-    <li><strong>Technical data:</strong> request logs of this website and the API, kept for 14 days for security and debugging.</li>
-  </ul>
-
-  <h2>What we do not do</h2>
-  <p>We do not sell data, show advertising, or use third-party analytics or trackers on this site. Pages load nothing from other domains. The only cookies are a security token for forms and, once you sign in, a session cookie.</p>
-
-  <h2>Where data is stored</h2>
-  <p>Customer data sent to an edge is stored in that edge's region; data sent to CHANGEME_HOST stays in CHANGEME_CITY. Account data is stored in the EU.</p>
-
-  <h2>Retention</h2>
-  <p>Customer data is deleted 30 days after receipt, or within 24 hours of deleting its project. Account data is deleted 30 days after an organisation closes its account.</p>
-
-  <h2>Your rights</h2>
-  <p>You can ask for a copy of your personal data, have it corrected or deleted, or object to its processing by writing to <a href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a>. You may also complain to your data protection authority.</p>
-</article>
+<div class="wrap">
+  <article class="prose legal">
+    <h1>Privacy notice</h1>
+    <p class="lead">Last updated 2 September 2026. CHANGEME_COMPANY runs CHANGEME_BRAND and is responsible for the data described here.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Account data:</strong> name, email address and organisation of people invited to an organisation.</li>
+      <li><strong>Usage records:</strong> for each fetch, the package and version, the token used, the time and the mirror region. These make up your organisation's audit log.</li>
+      <li><strong>Access requests:</strong> what you send through the request form.</li>
+    </ul>
+    <p>We do not inspect the contents of your projects, and we do not use analytics or advertising trackers on this site.</p>
+    <h2>Why</h2>
+    <p>To run the mirror, keep it secure, bill organisations and answer requests. Usage records are kept for 400 days unless your organisation sets a shorter period.</p>
+    <h2>Who else sees it</h2>
+    <p>Hosting providers that run our infrastructure in each region, under contracts that limit them to doing so. We do not sell personal data.</p>
+    <h2>Your rights</h2>
+    <p>You can ask for a copy of your data, its correction or deletion by writing to <a href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a>. Organisation owners can delete members and export the audit log in the dashboard.</p>
+    <h2>Cookies</h2>
+    <p>One cookie that protects forms against cross-site requests, and a session cookie after you sign in. Both are strictly necessary.</p>
+  </article>
+</div>
 {{end}}

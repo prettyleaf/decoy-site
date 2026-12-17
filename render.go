@@ -10,18 +10,18 @@ import (
 
 func (s *Server) funcs() template.FuncMap {
 	return template.FuncMap{
-		"seg7":    func(v any, cells int) template.HTML { return segHTML("7", fmt.Sprint(v), cells) },
-		"seg14":   func(v any, cells int) template.HTML { return segHTML("14", fmt.Sprint(v), cells) },
-		"num":     groupDigits,
-		"mega":    func(v int64) string { return fmt.Sprintf("%.2f", float64(v)/1e6) },
-		"kilo":    func(v int64) string { return fmt.Sprintf("%.1f", float64(v)/1e3) },
-		"pct":     func(v float64, prec int) string { return fmt.Sprintf("%.*f", prec, v) },
-		"date":    func(t time.Time) string { return t.UTC().Format("2 Jan 2006") },
-		"isodate": func(t time.Time) string { return t.UTC().Format("2006-01-02") },
-		"iso":     func(t time.Time) string { return t.UTC().Format(time.RFC3339) },
-		"hhmm":    func(t time.Time) string { return t.UTC().Format("15:04") },
-		"hourz":   func(t time.Time) string { return t.UTC().Format("15") + "Z" },
-		"dur":     humanDuration,
+		"num":      groupDigits,
+		"f1":       func(v float64) string { return fmt.Sprintf("%.1f", v) },
+		"f2":       func(v float64) string { return fmt.Sprintf("%.2f", v) },
+		"gbps":     func(mbps float64) string { return fmt.Sprintf("%.2f", mbps/1000) },
+		"millions": func(v int64) string { return fmt.Sprintf("%.2f", float64(v)/1e6) },
+		"date":     func(t time.Time) string { return t.UTC().Format("2 Jan 2006") },
+		"isodate":  func(t time.Time) string { return t.UTC().Format("2006-01-02") },
+		"iso":      func(t time.Time) string { return t.UTC().Format(time.RFC3339) },
+		"hhmm":     func(t time.Time) string { return t.UTC().Format("15:04") },
+		"hour":     func(t time.Time) string { return t.UTC().Format("15:04") },
+		"ago":      agoText,
+		"dur":      humanDuration,
 		"current": func(d *PageData, prefix string) bool {
 			if prefix == "/" {
 				return d.Path == "/"
@@ -31,43 +31,19 @@ func (s *Server) funcs() template.FuncMap {
 	}
 }
 
-// segHTML renders a value in a segment face over its unlit ghost cells.
-// The visual layers are hidden from assistive technology; the value itself is
-// given once as plain text.
-func segHTML(face, v string, cells int) template.HTML {
-	all := "8"
-	if face == "14" {
-		all = "~"
+// agoText says how long before now t was, the way a sync table does.
+func agoText(now, t time.Time) string {
+	d := now.Sub(t)
+	switch {
+	case d < time.Minute:
+		return "just now"
+	case d < time.Hour:
+		m := int(d.Minutes())
+		return fmt.Sprintf("%d %s ago", m, plural(m, "minute", "minutes"))
+	default:
+		h := int(d.Hours())
+		return fmt.Sprintf("%d %s ago", h, plural(h, "hour", "hours"))
 	}
-	v = strings.ToUpper(v)
-	var lit, ghost strings.Builder
-	n := 0
-	for _, r := range v {
-		if r != '.' && r != ':' {
-			n++
-		}
-	}
-	for ; n < cells; n++ {
-		lit.WriteByte('!')
-		ghost.WriteString(all)
-	}
-	for _, r := range v {
-		switch r {
-		case '.', ':':
-			lit.WriteRune(r)
-			ghost.WriteRune(r)
-		case ' ':
-			lit.WriteByte('!')
-			ghost.WriteString(all)
-		default:
-			lit.WriteRune(r)
-			ghost.WriteString(all)
-		}
-	}
-	esc := template.HTMLEscapeString
-	return template.HTML(fmt.Sprintf(
-		`<span class="seg seg--%s"><span class="seg__ghost" aria-hidden="true">%s</span><span class="seg__lit" aria-hidden="true">%s</span><span class="vh">%s</span></span>`,
-		face, esc(ghost.String()), esc(lit.String()), esc(strings.TrimSpace(v))))
 }
 
 func groupDigits(v any) string {
@@ -110,24 +86,57 @@ func humanDuration(d time.Duration) string {
 // ---------------------------------------------------------------------------
 // Data the templates read
 
-type EdgeSnapshot struct {
-	EPS      int
-	P50      int
-	P99      int
-	Rejected float64
+type RegionSnapshot struct {
+	RPS     int
+	Egress  float64 // Mbit/s
+	HitRate float64
+	TTFB    int
 }
 
-func (d *PageData) Edge() EdgeSnapshot {
+func (d *PageData) Region() RegionSnapshot {
 	t := d.Now
-	return EdgeSnapshot{
-		EPS:      d.synth.EPS(t),
-		P50:      d.synth.AcceptP50(t),
-		P99:      d.synth.AcceptP99(t),
-		Rejected: d.synth.RejectedPct(t),
+	return RegionSnapshot{
+		RPS:     d.synth.RPS(t),
+		Egress:  d.synth.EgressMbps(t),
+		HitRate: d.synth.HitRate(t),
+		TTFB:    d.synth.TTFB(t),
 	}
 }
 
 func (d *PageData) Hours(n int) []HourRow { return d.synth.Hours(d.Now, n) }
+
+// Ecosystem is one upstream the mirror follows.
+type Ecosystem struct {
+	ID       string
+	Name     string
+	Path     string
+	Upstream string
+	Objects  int64
+	LastSync time.Time
+}
+
+var ecosystems = []struct{ id, name, path, upstream string }{
+	{"npm", "npm", "/npm/", "registry.npmjs.org"},
+	{"pypi", "PyPI", "/pypi/simple/", "pypi.org"},
+	{"go", "Go modules", "/go/", "proxy.golang.org"},
+	{"oci", "Container images", "/v2/", "docker.io, ghcr.io, quay.io"},
+}
+
+func (d *PageData) Ecosystems() []Ecosystem {
+	out := make([]Ecosystem, len(ecosystems))
+	for i, e := range ecosystems {
+		out[i] = Ecosystem{e.id, e.name, e.path, e.upstream, d.synth.Objects(i, d.Now), d.synth.LastSync(i, d.Now)}
+	}
+	return out
+}
+
+func (d *PageData) TotalObjects() int64 {
+	var n int64
+	for i := range ecosystems {
+		n += d.synth.Objects(i, d.Now)
+	}
+	return n
+}
 
 func (d *PageData) Components() []ComponentStatus {
 	cs := d.synth.Components(d.Now)

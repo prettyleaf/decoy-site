@@ -1,29 +1,25 @@
-{{define "title"}}Terms · CHANGEME_BRAND{{end}}
-{{define "bodyclass"}}page-legal{{end}}
+{{define "title"}}Terms of service · CHANGEME_BRAND{{end}}
 {{define "main"}}
-<article class="prose legal">
-  <h1 class="page-title">{{seg14 "TERMS" 0}}</h1>
-  <p class="lede">Effective 1 September 2026. These terms apply to the CHANGEME_BRAND service provided by CHANGEME_COMPANY. Organisations with a signed agreement are covered by that agreement instead.</p>
-
-  <h2>The service</h2>
-  <p>CHANGEME_BRAND receives, stores and searches logs and events that your services send. Access is by invitation and may be limited to a number of projects, events per day or members, as agreed when the invitation is made.</p>
-
-  <h2>Your data</h2>
-  <p>You keep all rights to the data you send. You are responsible for not sending data you are not allowed to process, and for keeping tokens secret. Revoke a token as soon as you suspect it has leaked.</p>
-
-  <h2>Acceptable use</h2>
-  <p>Do not use the service to store content unrelated to operating software, to attack the service or other customers, or to send more than the agreed volume on purpose. We may suspend a project that puts the service at risk and will tell you why.</p>
-
-  <h2 id="security">Security research</h2>
-  <p>We welcome reports of vulnerabilities at <a href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a>. Test only against accounts you own, do not access or change other customers' data, do not degrade the service, and give us reasonable time to fix an issue before you publish it.</p>
-
-  <h2>Availability</h2>
-  <p>We aim to keep ingest available 99.9% of each month and publish incidents on the <a href="/status">status page</a>. During the invitation period the service is provided without a service credit.</p>
-
-  <h2>Ending</h2>
-  <p>Either side can end use of the service with 30 days' notice. You can export your data until the end of that period.</p>
-
-  <h2>Changes</h2>
-  <p>We will announce material changes to these terms by email at least 30 days before they take effect.</p>
-</article>
+<div class="wrap">
+  <article class="prose legal">
+    <h1>Terms of service</h1>
+    <p class="lead">Last updated 2 September 2026. These terms apply between CHANGEME_COMPANY and the organisation that accepts them when it is invited.</p>
+    <h2>The service</h2>
+    <p>CHANGEME_BRAND mirrors public package registries for your organisation's use. Packages are provided under their authors' licences; the mirror does not change them and does not grant any rights in them.</p>
+    <h2>Acceptable use</h2>
+    <ul>
+      <li>Use the mirror for your organisation's own software development and delivery.</li>
+      <li>Do not share tokens outside your organisation or use the mirror to redistribute packages to the public.</li>
+      <li>Do not try to reach other organisations' data or audit logs, or test the service's security without the permission described in security.txt.</li>
+    </ul>
+    <h2>Availability</h2>
+    <p>We aim for 99.9% monthly availability per region and publish incidents on the <a href="/status">status page</a>. Service credits are set out in your order form.</p>
+    <h2>Fees</h2>
+    <p>Fees and billing terms are agreed in writing when your organisation is admitted.</p>
+    <h2>Ending the service</h2>
+    <p>Either side may end the service with 30 days' notice. We delete organisation data 30 days after the end, apart from what we must keep by law.</p>
+    <h2>Contact</h2>
+    <p><a href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a></p>
+  </article>
+</div>
 {{end}}

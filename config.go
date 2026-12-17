@@ -16,12 +16,12 @@ import (
 // Operators who prefer to edit files directly (for example with Ansible's
 // replace module) can leave the variables unset.
 var placeholderKeys = []string{
-	"BRAND",   // product name, e.g. "Northwind Ingest"
-	"HOST",    // this edge's hostname, e.g. "edge-1.example.com"
-	"REGION",  // region code shown on the panel, e.g. "eu-north-1"
-	"CITY",    // city of this edge, e.g. "Stockholm"
-	"EMAIL",   // public contact address, e.g. "hello@example.com"
-	"COMPANY", // legal entity and seat, e.g. "Northwind Labs AB, Stockholm"
+	"BRAND",   // product name, e.g. "Northfield Mirror"
+	"HOST",    // this mirror's hostname, e.g. "mirror-1.example.com"
+	"REGION",  // region code, e.g. "eu-central-2"
+	"CITY",    // city of this mirror, e.g. "Frankfurt"
+	"EMAIL",   // public contact address, e.g. "access@example.com"
+	"COMPANY", // legal entity, e.g. "Northfield Software GmbH"
 }
 
 type Config struct {
@@ -39,7 +39,7 @@ func loadConfig(args []string) (*Config, error) {
 	fs.StringVar(&cfg.Listen, "listen", envOr("SITE_LISTEN", "127.0.0.1:8088"), "address to listen on: host:port or unix:/path/to.sock")
 	fs.StringVar(&cfg.Root, "root", envOr("SITE_ROOT", "web"), "directory with templates/ and static/")
 	fs.BoolVar(&cfg.AccessLog, "access-log", os.Getenv("SITE_ACCESS_LOG") == "1", "log method, path, status and duration (never client addresses)")
-	fs.StringVar(&cfg.Version, "version-label", envOr("SITE_VERSION", "2.19.3"), "product version shown in the footer and API")
+	fs.StringVar(&cfg.Version, "version-label", envOr("SITE_VERSION", "1.31.0"), "product version shown in the footer and API")
 	if err := fs.Parse(args); err != nil {
 		return nil, err
 	}

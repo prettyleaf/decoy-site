@@ -34,53 +34,78 @@ func (s *Synth) unit(parts ...uint64) float64 {
 	return float64(s.h(parts...)>>11) / float64(1<<53)
 }
 
-// baseEPS is this edge's typical events per second at the daily peak.
-func (s *Synth) baseEPS() float64 { return 1100 + float64(s.h(1)%900) }
+// baseRPS is this mirror's typical requests per second at the daily peak.
+func (s *Synth) baseRPS() float64 { return 420 + float64(s.h(1)%480) }
 
-// load is the relative traffic level at t: low at 03Z, peak around 14Z,
-// lighter on weekends.
+// load is the relative traffic level at t: CI fleets wake up with the
+// working day, so it is low at 02Z, peaks around 13Z and drops at weekends.
 func (s *Synth) load(t time.Time) float64 {
 	h := float64(t.Hour()) + float64(t.Minute())/60
-	day := 0.38 + 0.62*(0.5-0.5*math.Cos(2*math.Pi*(h-2.5)/24))
+	day := 0.22 + 0.78*(0.5-0.5*math.Cos(2*math.Pi*(h-1.5)/24))
 	switch t.Weekday() {
 	case time.Saturday:
-		day *= 0.66
+		day *= 0.45
 	case time.Sunday:
-		day *= 0.61
+		day *= 0.41
 	}
 	return day
 }
 
-// EPS is events per second accepted during the second that contains t.
-func (s *Synth) EPS(t time.Time) int {
+// RPS is requests per second served during the second that contains t.
+func (s *Synth) RPS(t time.Time) int {
 	t = t.UTC()
 	sec := uint64(t.Unix())
-	noise := (s.unit(2, sec) - 0.5) * 0.12   // ±6 % per second
-	wave := (s.unit(3, sec/60) - 0.5) * 0.10 // ±5 % per minute
-	return int(s.baseEPS() * s.load(t) * (1 + noise + wave))
+	noise := (s.unit(2, sec) - 0.5) * 0.16   // ±8 % per second
+	wave := (s.unit(3, sec/60) - 0.5) * 0.12 // ±6 % per minute
+	return int(s.baseRPS() * s.load(t) * (1 + noise + wave))
 }
 
-// AcceptP50 is the median time to accept a batch, in milliseconds.
-func (s *Synth) AcceptP50(t time.Time) int {
-	return 8 + int(s.load(t)*3) + int(s.h(4, uint64(t.Unix())/20)%3)
+// EgressMbps is outbound traffic in megabits per second. Most requests are
+// metadata; tarballs, wheels and image layers carry the bytes.
+func (s *Synth) EgressMbps(t time.Time) float64 {
+	t = t.UTC()
+	perReq := 0.9 + 0.5*s.unit(9, uint64(t.Unix())/30) // Mbit per request-second
+	return float64(s.RPS(t)) * perReq
 }
 
-// AcceptP99 is the 99th percentile, in milliseconds.
-func (s *Synth) AcceptP99(t time.Time) int {
-	return 31 + int(s.load(t)*14) + int(s.h(5, uint64(t.Unix())/20)%9)
+// HitRate is the share of requests answered from the regional cache, in
+// percent.
+func (s *Synth) HitRate(t time.Time) float64 {
+	t = t.UTC()
+	return 96.2 + 2.6*s.unit(4, uint64(t.Unix())/120) - 1.2*s.load(t)*s.unit(5, uint64(t.Unix())/600)
 }
 
-// RejectedPct is the share of events rejected (schema or size), in percent.
-func (s *Synth) RejectedPct(t time.Time) float64 {
-	return float64(s.h(6, uint64(t.Unix())/300)%4) / 100
+// TTFB is the median time to first byte for a cache hit, in milliseconds.
+func (s *Synth) TTFB(t time.Time) int {
+	return 7 + int(s.load(t)*5) + int(s.h(6, uint64(t.Unix())/20)%4)
+}
+
+// Objects is the number of artifacts stored for an ecosystem at t: it grows
+// by a steady amount a day and never shrinks.
+func (s *Synth) Objects(eco int, t time.Time) int64 {
+	base := []int64{1_180_000, 362_000, 91_000, 38_500}[eco]
+	growth := []int64{2_300, 640, 190, 85}[eco]
+	days := t.UTC().Sub(time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)).Hours() / 24
+	jitter := int64(s.h(30, uint64(eco)) % 40_000)
+	return base + jitter + int64(days*float64(growth))
+}
+
+// LastSync is when an ecosystem's upstream index was last checked: every
+// few minutes, so always a little in the past.
+func (s *Synth) LastSync(eco int, t time.Time) time.Time {
+	t = t.UTC()
+	period := []int64{60, 120, 90, 300}[eco]
+	slot := t.Unix() / period * period
+	lag := int64(s.h(31, uint64(eco), uint64(slot)) % 25)
+	return time.Unix(slot+lag-period, 0).UTC()
 }
 
 type HourRow struct {
 	Hour     time.Time
-	Events   int64
-	Batches  int64
-	P50      int
-	Rejected float64
+	Requests int64
+	EgressGB float64
+	HitRate  float64
+	TTFB     int
 	Current  bool
 }
 
@@ -97,13 +122,13 @@ func (s *Synth) Hours(now time.Time, n int) []HourRow {
 			secs = now.Sub(start).Seconds()
 		}
 		mid := start.Add(time.Duration(secs/2) * time.Second)
-		ev := int64(float64(s.EPS(mid)) * secs * (0.97 + 0.06*s.unit(7, uint64(start.Unix()))))
+		k := 0.97 + 0.06*s.unit(7, uint64(start.Unix()))
 		rows = append(rows, HourRow{
 			Hour:     start,
-			Events:   ev,
-			Batches:  ev / int64(70+s.h(8, uint64(start.Unix()))%25),
-			P50:      s.AcceptP50(mid),
-			Rejected: s.RejectedPct(mid),
+			Requests: int64(float64(s.RPS(mid)) * secs * k),
+			EgressGB: s.EgressMbps(mid) * secs * k / 8 / 1000,
+			HitRate:  s.HitRate(mid),
+			TTFB:     s.TTFB(mid),
 			Current:  i == 0,
 		})
 	}
@@ -119,10 +144,11 @@ type Component struct {
 }
 
 var components = []Component{
-	{"ingest", "Ingest API"},
-	{"query", "Query API"},
-	{"dashboard", "Dashboard"},
-	{"edge", "Edge CHANGEME_REGION"},
+	{"npm", "npm registry"},
+	{"pypi", "PyPI index"},
+	{"go", "Go module proxy"},
+	{"oci", "Container registry"},
+	{"web", "Dashboard and API"},
 }
 
 type Incident struct {
@@ -144,19 +170,65 @@ type IncidentUpdate struct {
 func (i Incident) Duration() time.Duration { return i.Resolved.Sub(i.Started) }
 
 type incidentKind struct {
-	component string
-	title     string
-	cause     string
-	fix       string
+	component     string
+	title         string
+	investigating string
+	cause         string
+	monitoring    string
+	fix           string
 }
 
 var incidentKinds = []incidentKind{
-	{"ingest", "Elevated ingest latency", "A storage node in the region fell behind on compaction, so batches waited longer for acknowledgement. No events were dropped.", "Compaction caught up after we moved two partitions to healthy nodes. Accept times are back to normal."},
-	{"query", "Delayed query results", "Queries over the last hour returned results up to several minutes behind real time while an index rebuild ran.", "The rebuild finished and query freshness recovered. Data received during the incident is fully searchable."},
-	{"dashboard", "Dashboard sign-in errors", "Some sign-ins failed with an error page after a configuration change to session storage.", "We rolled the change back. Sessions created during the incident may need to sign in again."},
-	{"ingest", "Increased 5xx rate on batch ingest", "A load balancer in the region returned 502 to a share of batch requests. Clients with retries enabled were unaffected.", "We replaced the faulty instance. Requests that received a 502 can be resent safely; batch ingest is idempotent per batch ID."},
-	{"edge", "Network degradation at the CHANGEME_CITY edge", "An upstream transit provider dropped packets on one path, causing timeouts for some clients.", "Traffic was moved off the affected path. Our provider has since repaired the link."},
-	{"query", "Saved searches not refreshing", "Scheduled saved searches skipped runs because of a stuck worker queue.", "We restarted the queue workers and re-ran the skipped schedules."},
+	{"pypi", "Wheels for one release quarantined after a checksum change",
+		"pip installs of a handful of packages are failing with a hash mismatch. Lockfiles that pin hashes are affected; unpinned installs fall back to older versions.",
+		"An upstream maintainer deleted and re-uploaded wheels under the same file names. Our copies kept the original hashes, PyPI now lists new ones, and the mirror refused to serve either until a person looked.",
+		"We confirmed with the project's release notes that the re-upload was intentional and published both hashes in the index, marking the old files as yanked.",
+		"Installs work again. If your lockfile pins the old hash it still resolves; regenerate it at your convenience to pick up the new files."},
+	{"oci", "Pulls of arm64 images returning the amd64 variant",
+		"Some arm64 hosts pulling multi-arch images through the mirror received amd64 layers and failed to start containers with exec format error.",
+		"A cache key for image indexes left out the platform when the client sent a single Accept type, so one platform's manifest was served for both.",
+		"Platform is part of the key again and affected manifests were evicted. Re-pull the image on arm64 hosts that started failing in the last few hours.",
+		"Resolved. We added a check that compares the served manifest's platform with the requested one before answering."},
+	{"web", "Access token emails arriving up to two hours late",
+		"Expiry reminders and new-member invitations are delayed. Package installs and the API are not affected.",
+		"Our outbound mail provider throttled us after a burst of invitation emails from one large organisation joining at once.",
+		"The queue is draining at the provider's normal rate. Invitations sent in the last two hours will arrive in order.",
+		"All queued email is delivered. Invitations now go out in batches so a single organisation cannot fill the queue."},
+	{"go", "go get failing for modules with uppercase letters in the path",
+		"Fetching some modules whose import paths contain capital letters returns 404 from the mirror.",
+		"A routing change normalised request paths to lower case before the proxy decoded the module path escaping (!x for X), so escaped paths no longer matched.",
+		"The normalisation is removed for /go/ paths and the affected module versions resolve again.",
+		"Resolved. Builds that cached the 404 may need go clean -modcache once."},
+	{"npm", "Installs stalling on packages with very large metadata",
+		"npm and pnpm installs that include a few packages with thousands of published versions are hanging for minutes before continuing.",
+		"Full metadata documents over 40 MB were being re-fetched from upstream on every request because they exceeded a cache size limit set years ago.",
+		"The size limit is raised and those documents are cached again. Clients that request abbreviated metadata were never affected.",
+		"Install times are back to normal. We added an alert for metadata documents that skip the cache."},
+	{"oci", "Docker Hub rate limits slowing first pulls",
+		"First pulls of images not yet in the mirror are slow to start; cached images pull at normal speed.",
+		"A spike of cold pulls from CI fleets after a popular base image release used up our upstream pull allowance for the hour.",
+		"Pulls are spread across additional upstream credentials and the backlog of manifest refreshes is clearing.",
+		"Resolved. The new base image tags are cached in CHANGEME_CITY, and our upstream allowance is raised for release days."},
+	{"web", "Dashboard showing empty audit log for the last day",
+		"The audit log page shows no fetches since yesterday. Fetches are still being recorded; only the dashboard view is affected.",
+		"A query planner change after a database upgrade chose a full scan for the newest partition and timed out, which the page shows as an empty result.",
+		"We pinned the index for that query. The page loads again and the missing day is visible.",
+		"Resolved. No audit records were lost, and the daily exports to customer buckets ran as usual."},
+	{"pypi", "Index listing missing files for new releases",
+		"For some releases published in the last hour, the mirror's simple index lists only the source distribution, not the wheels.",
+		"Wheels uploaded a few minutes after a release's first file were missed by our change feed, which treated the release as already synced.",
+		"We re-synced every release from the last 24 hours. The missing wheels are listed and downloadable.",
+		"Resolved. Sync now re-checks a release for late uploads for six hours after it first appears."},
+	{"npm", "Elevated latency for scoped packages",
+		"Requests for scoped packages (@scope/name) are taking several seconds. Unscoped packages are unaffected.",
+		"An encoding change on one load balancer in CHANGEME_CITY sent %2f-encoded scoped names through a slow fallback path.",
+		"The load balancer configuration is rolled back and latency for scoped packages is dropping.",
+		"Latency is back to normal for all packages. The faulty configuration is blocked from being deployed again."},
+	{"go", "Checksum database lookups timing out",
+		"go commands are reporting timeouts verifying new modules against the checksum database through the mirror.",
+		"Our connection pool to the upstream checksum database was exhausted after a release of a widely used module made many clients verify at once.",
+		"The pool is enlarged and requests are flowing again. Retried go commands succeed.",
+		"Resolved. Module downloads were never served unverified during the incident; affected builds failed rather than skipped the check."},
 }
 
 const historyDays = 90
@@ -164,7 +236,7 @@ const historyDays = 90
 // incidentFor returns the incident that started on the given UTC day, if any.
 func (s *Synth) incidentFor(day time.Time) (Incident, bool) {
 	d := uint64(day.Unix() / 86400)
-	if s.h(20, d)%37 != 0 {
+	if s.h(20, d)%17 != 0 {
 		return Incident{}, false
 	}
 	k := incidentKinds[s.kindFor(d)]
@@ -189,9 +261,9 @@ func (s *Synth) incidentFor(day time.Time) (Incident, bool) {
 	}
 	inc.Updates = []IncidentUpdate{
 		{start.Add(dur), "Resolved", k.fix},
-		{start.Add(mon), "Monitoring", "A fix is in place and we are watching the results."},
+		{start.Add(mon), "Monitoring", k.monitoring},
 		{start.Add(ident), "Identified", k.cause},
-		{start, "Investigating", "We are looking into reports of " + lowerFirst(k.title) + "."},
+		{start, "Investigating", k.investigating},
 	}
 	return inc, true
 }
@@ -203,22 +275,11 @@ func (s *Synth) kindFor(d uint64) int {
 	n := uint64(len(incidentKinds))
 	count := uint64(0)
 	for e := uint64(0); e < d; e++ {
-		if s.h(20, e)%37 == 0 {
+		if s.h(20, e)%17 == 0 {
 			count++
 		}
 	}
 	return int((count + s.h(21)%n) % n)
-}
-
-func lowerFirst(s string) string {
-	if s == "" {
-		return s
-	}
-	b := []byte(s)
-	if b[0] >= 'A' && b[0] <= 'Z' {
-		b[0] += 'a' - 'A'
-	}
-	return string(b)
 }
 
 // Incidents returns finished incidents from the last 90 days, newest first.

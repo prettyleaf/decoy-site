@@ -1,356 +1,346 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T00:00:00Z",
+  "generatedAt": "2026-12-17T00:00:00Z",
   "title": "Design System: CHANGEME_BRAND",
   "extensions": {
     "colorMeta": {
-      "ground": {
+      "navy-ground": {
         "role": "neutral",
-        "displayName": "Matte Ground",
-        "canonical": "oklch(14.5% 0.000 89.9)",
+        "displayName": "Navy Ground",
+        "canonical": "#0b1020",
+        "oklch": "oklch(17.7% 0.034 269.6)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#080b12",
+          "#212530",
+          "#3c4251",
+          "#5a6174",
+          "#7b8296",
+          "#9ea5b6",
+          "#c3c9d8",
+          "#eaeefa"
+        ]
+      },
+      "navy-band": {
+        "role": "neutral",
+        "displayName": "Navy Band",
+        "canonical": "#0d142a",
+        "oklch": "oklch(19.8% 0.046 268.7)",
+        "tonalRamp": [
+          "#070b15",
+          "#1f2533",
+          "#3a4155",
+          "#57617a",
+          "#78829c",
+          "#9ca5bc",
+          "#c1c9dd",
+          "#e8eefe"
         ]
       },
       "panel": {
         "role": "neutral",
-        "displayName": "Panel Black",
-        "canonical": "oklch(16.5% 0.002 17.3)",
+        "displayName": "Panel Navy",
+        "canonical": "#111a33",
+        "oklch": "oklch(22.4% 0.051 267.3)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#626161",
-          "#838282",
-          "#a6a5a5",
-          "#cac9c9",
-          "#efeeee"
+          "#070b16",
+          "#1e2535",
+          "#394257",
+          "#55617c",
+          "#76829f",
+          "#9aa5bf",
+          "#c0c9df",
+          "#e7eeff"
         ]
       },
-      "panel-2": {
+      "panel-raised": {
         "role": "neutral",
-        "displayName": "Inset Black",
-        "canonical": "oklch(18.5% 0.003 17.5)",
+        "displayName": "Raised Navy",
+        "canonical": "#152042",
+        "oklch": "oklch(25.4% 0.066 268.0)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262525",
-          "#434141",
-          "#636161",
-          "#848181",
-          "#a7a4a4",
-          "#cac8c8",
-          "#efeeee"
+          "#060a19",
+          "#1c243a",
+          "#36415e",
+          "#526084",
+          "#7281a8",
+          "#97a5c6",
+          "#bdc9e5",
+          "#e5eeff"
         ]
       },
-      "line": {
+      "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "oklch(23.0% 0.032 29.5)",
+        "canonical": "#26314f",
+        "oklch": "oklch(31.8% 0.056 267.9)",
         "tonalRamp": [
-          "#0e0a09",
-          "#2c2321",
-          "#4c3e3c",
-          "#6f5c59",
-          "#947c77",
-          "#b4a09c",
-          "#d5c5c2",
-          "#f7ebe9"
+          "#070b17",
+          "#1d2437",
+          "#38415a",
+          "#54607f",
+          "#7582a2",
+          "#99a5c1",
+          "#bfc9e1",
+          "#e6eeff"
         ]
       },
-      "line-2": {
+      "hairline-strong": {
         "role": "neutral",
-        "displayName": "Hairline Lit",
-        "canonical": "oklch(29.4% 0.059 32.0)",
+        "displayName": "Strong Hairline",
+        "canonical": "#34416b",
+        "oklch": "oklch(38.5% 0.074 269.7)",
         "tonalRamp": [
-          "#110907",
-          "#31201d",
-          "#543b36",
-          "#7a5750",
-          "#a2766d",
-          "#c19b93",
-          "#dfc1bb",
-          "#ffe9e4"
+          "#060a1a",
+          "#1c243c",
+          "#364061",
+          "#525f89",
+          "#7281ac",
+          "#97a4ca",
+          "#bdc8e9",
+          "#e5eeff"
         ]
       },
-      "ghost": {
+      "hairline-hover": {
         "role": "neutral",
-        "displayName": "Ghost Segment",
-        "canonical": "oklch(18.8% 0.009 31.2)",
+        "displayName": "Hover Hairline",
+        "canonical": "#4a5888",
+        "oklch": "oklch(47.0% 0.080 270.7)",
         "tonalRamp": [
-          "#0c0b0b",
-          "#272424",
-          "#454140",
-          "#65605f",
-          "#87817f",
-          "#a9a3a2",
-          "#ccc8c7",
-          "#f1eeed"
-        ]
-      },
-      "ghost-on-panel": {
-        "role": "neutral",
-        "displayName": "Ghost on Panel",
-        "canonical": "oklch(21.1% 0.010 29.1)",
-        "tonalRamp": [
-          "#0c0b0b",
-          "#272424",
-          "#454140",
-          "#66605e",
-          "#88807f",
-          "#aaa3a2",
-          "#cdc8c7",
-          "#f1eded"
-        ]
-      },
-      "red": {
-        "role": "primary",
-        "displayName": "LED Red",
-        "canonical": "oklch(65.4% 0.232 28.7)",
-        "tonalRamp": [
-          "#1e0101",
-          "#4b0403",
-          "#7e0c09",
-          "#b51612",
-          "#ec2720",
-          "#fe7565",
-          "#fcb4aa",
-          "#fee9e6"
-        ]
-      },
-      "red-soft": {
-        "role": "primary",
-        "displayName": "Soft LED Red",
-        "canonical": "oklch(70.8% 0.184 27.0)",
-        "tonalRamp": [
-          "#1b0303",
-          "#45100d",
-          "#73211d",
-          "#a6342e",
-          "#da4942",
-          "#f37d72",
-          "#fdb4ab",
-          "#fee9e6"
-        ]
-      },
-      "red-deep": {
-        "role": "primary",
-        "displayName": "Unlit Filament Red",
-        "canonical": "oklch(42.6% 0.150 28.5)",
-        "tonalRamp": [
-          "#180504",
-          "#401611",
-          "#6c2a23",
-          "#9b4037",
-          "#cc594d",
-          "#e6877a",
-          "#fbb5aa",
-          "#fee9e6"
-        ]
-      },
-      "red-wash": {
-        "role": "primary",
-        "displayName": "Red Wash",
-        "canonical": "rgba(255, 59, 48, 0.08)",
-        "tonalRamp": [
-          "#1e0101",
-          "#4b0403",
-          "#7e0c09",
-          "#b51612",
-          "#ec2720",
-          "#fe7565",
-          "#fcb4aa",
-          "#fee9e6"
-        ]
-      },
-      "green": {
-        "role": "secondary",
-        "displayName": "Scoreboard Green",
-        "canonical": "oklch(79.1% 0.225 148.6)",
-        "tonalRamp": [
-          "#001002",
-          "#032e10",
-          "#095020",
-          "#127532",
-          "#229b48",
-          "#3bc361",
-          "#86e297",
-          "#cbfed1"
-        ]
-      },
-      "green-ghost": {
-        "role": "secondary",
-        "displayName": "Green Ghost",
-        "canonical": "oklch(23.1% 0.034 154.9)",
-        "tonalRamp": [
-          "#080c0a",
-          "#1f2722",
-          "#39463d",
-          "#55665a",
-          "#73897a",
-          "#98aa9e",
-          "#bfcdc3",
-          "#e7f1ea"
-        ]
-      },
-      "amber": {
-        "role": "tertiary",
-        "displayName": "Signal Amber",
-        "canonical": "oklch(82.0% 0.171 78.5)",
-        "tonalRamp": [
-          "#120900",
-          "#332101",
-          "#583c03",
-          "#805906",
-          "#a97814",
-          "#d3992c",
-          "#eec179",
-          "#ffeccf"
+          "#06091c",
+          "#1c233e",
+          "#354063",
+          "#515f8c",
+          "#7180af",
+          "#96a4cd",
+          "#bcc8eb",
+          "#e4eeff"
         ]
       },
       "text": {
         "role": "neutral",
-        "displayName": "Warm Paper",
-        "canonical": "oklch(90.9% 0.014 78.3)",
+        "displayName": "Ink",
+        "canonical": "#e6e9f2",
+        "oklch": "oklch(93.4% 0.013 271.3)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#272522",
-          "#45413d",
-          "#65615a",
-          "#878179",
-          "#a9a49e",
-          "#ccc9c3",
-          "#f1eeea"
+          "#0a0b0e",
+          "#242529",
+          "#404247",
+          "#5f6168",
+          "#80828a",
+          "#a3a5ab",
+          "#c7c9ce",
+          "#edeef3"
         ]
       },
-      "text-2": {
+      "text-muted": {
         "role": "neutral",
-        "displayName": "Dim Paper",
-        "canonical": "oklch(71.3% 0.017 73.6)",
+        "displayName": "Muted Ink",
+        "canonical": "#a9b1c7",
+        "oklch": "oklch(76.1% 0.033 269.7)",
         "tonalRamp": [
-          "#0c0b09",
-          "#272521",
-          "#46413c",
-          "#666059",
-          "#898178",
-          "#aaa49c",
-          "#cdc8c2",
-          "#f1eee9"
+          "#080b12",
+          "#21252f",
+          "#3c4250",
+          "#5a6173",
+          "#7b8295",
+          "#9ea5b6",
+          "#c4c9d7",
+          "#eaeefa"
         ]
       },
-      "text-3": {
+      "text-dim": {
         "role": "neutral",
-        "displayName": "Faint Paper",
-        "canonical": "oklch(61.1% 0.018 73.6)",
+        "displayName": "Dim Ink",
+        "canonical": "#8590ad",
+        "oklch": "oklch(65.5% 0.045 268.8)",
         "tonalRamp": [
-          "#0c0b09",
-          "#272521",
-          "#46413c",
-          "#666058",
-          "#898177",
-          "#aba49c",
-          "#cdc8c2",
-          "#f1eee9"
+          "#070b15",
+          "#1f2533",
+          "#3a4155",
+          "#57617a",
+          "#78829c",
+          "#9ca5bc",
+          "#c1c9dd",
+          "#e8eefe"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#2563eb",
+        "oklch": "oklch(54.6% 0.215 262.9)",
+        "tonalRamp": [
+          "#000036",
+          "#001966",
+          "#093699",
+          "#1c54d0",
+          "#3e79f8",
+          "#6ba1ff",
+          "#99c8ff",
+          "#c9efff"
+        ]
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "#1d4ed8",
+        "oklch": "oklch(48.8% 0.217 264.4)",
+        "tonalRamp": [
+          "#000037",
+          "#031866",
+          "#11359a",
+          "#2453d1",
+          "#4378f9",
+          "#6ea0ff",
+          "#9cc7ff",
+          "#cbeeff"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "canonical": "#8db5ff",
+        "oklch": "oklch(77.3% 0.115 262.2)",
+        "tonalRamp": [
+          "#010922",
+          "#102348",
+          "#274071",
+          "#3f609e",
+          "#5f82c2",
+          "#86a5de",
+          "#b0cafa",
+          "#daefff"
+        ]
+      },
+      "link-hover": {
+        "role": "primary",
+        "displayName": "Pale Link Blue",
+        "canonical": "#b3cdff",
+        "oklch": "oklch(84.6% 0.076 263.3)",
+        "tonalRamp": [
+          "#040a1b",
+          "#19253c",
+          "#314262",
+          "#4c6189",
+          "#6c82ad",
+          "#92a5cb",
+          "#b9cae9",
+          "#e2efff"
+        ]
+      },
+      "state-ok": {
+        "role": "status",
+        "displayName": "Ok Green",
+        "canonical": "#34d399",
+        "oklch": "oklch(77.3% 0.153 163.2)",
+        "tonalRamp": [
+          "#001303",
+          "#003216",
+          "#00542f",
+          "#007949",
+          "#009c69",
+          "#51bc90",
+          "#8bdeb7",
+          "#c1ffe0"
+        ]
+      },
+      "state-warn": {
+        "role": "status",
+        "displayName": "Degraded Amber",
+        "canonical": "#fbbf24",
+        "oklch": "oklch(83.7% 0.164 84.4)",
+        "tonalRamp": [
+          "#1a0500",
+          "#3c1d00",
+          "#613800",
+          "#895600",
+          "#ac7800",
+          "#ca9e36",
+          "#e9c477",
+          "#ffebb0"
+        ]
+      },
+      "state-bad": {
+        "role": "status",
+        "displayName": "Down Red",
+        "canonical": "#f87171",
+        "oklch": "oklch(71.1% 0.166 22.2)",
+        "tonalRamp": [
+          "#240000",
+          "#4c010a",
+          "#781820",
+          "#a73137",
+          "#ce5557",
+          "#eb827f",
+          "#ffaeaa",
+          "#ffdad6"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Segment Display",
-        "purpose": "Hero and closing headlines, page titles, status headline, error code (DSEG14)."
+        "displayName": "Display",
+        "purpose": "Landing hero headline only."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "H1 of status, changelog, contact; 404 up to 52px."
       },
       "headline": {
-        "displayName": "Segment Headline",
-        "purpose": "Section headings on home, status and error pages."
-      },
-      "numeral": {
-        "displayName": "Seven-Segment Numeral",
-        "purpose": "Every live or tabular number, versions, step and annotation numbers (DSEG7)."
+        "displayName": "Headline",
+        "purpose": "Landing section heads; 24-34px clamps for live-region and closing blocks; 25px in prose."
       },
       "title": {
-        "displayName": "Prose Title",
-        "purpose": "Headings inside docs, changelog and incident content (Barlow)."
+        "displayName": "Title",
+        "purpose": "Card, step, incident and changelog entry heads (17-22px)."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Live region numbers, tabular figures; 26px on phones."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Subcopy under heroes and page titles (18-20px, muted)."
       },
       "body": {
-        "displayName": "Reading Body",
-        "purpose": "Prose and panel paragraphs, 70ch max in docs and legal."
-      },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Hero line, code, tables, inputs, docs nav."
-      },
-      "control": {
-        "displayName": "Control",
-        "purpose": "Buttons, nav links, sign-in cell; uppercase."
+        "displayName": "Body",
+        "purpose": "Running copy; prose 16.5px/1.7 at 70ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Captions for data, fields, cells and definition terms; uppercase; never an eyebrow."
+        "purpose": "Form labels, table headers, footer and docs-nav group heads; sentence case."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks, path and host cells."
+      },
+      "terminal": {
+        "displayName": "Terminal",
+        "purpose": "Hero setup card; 12.5px wrapped on phones."
       }
     },
     "shadows": [
       {
-        "name": "segment-glow",
-        "value": "0 0 0.18em rgba(255, 59, 48, 0.45), 0 0 0.04em rgba(255, 110, 96, 0.6)",
-        "purpose": "text-shadow on lit red segments; green/amber states use 0 0 0.18em at 0.4 alpha in their hue."
-      },
-      {
-        "name": "brandmark-glow",
-        "value": "0 0 0.25em rgba(255, 59, 48, 0.35)",
-        "purpose": "text-shadow on the segment wordmark (no ghost cells)."
-      },
-      {
-        "name": "lit-button-lift",
-        "value": "0 2px 6px rgba(0, 0, 0, 0.5)",
-        "purpose": "Filled red button at rest; hover 0 4px 12px rgba(0, 0, 0, 0.6)."
+        "name": "setup-lift",
+        "value": "0 24px 48px -24px rgba(0, 0, 0, .65)",
+        "purpose": "Hero setup card only."
       },
       {
         "name": "focus-halo",
-        "value": "0 0 0 3px rgba(255, 59, 48, 0.18)",
-        "purpose": "Focused inputs, with a red border."
+        "value": "0 0 0 3px rgba(59, 130, 246, .3)",
+        "purpose": "Input focus, with Action Blue border."
       }
     ],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All state transitions."
+        "name": "state-change",
+        "value": "150ms ease",
+        "purpose": "Button and input color/border transitions; disabled under prefers-reduced-motion."
       },
       {
-        "name": "duration-field",
-        "value": "140ms",
-        "purpose": "Input border and halo."
-      },
-      {
-        "name": "duration-control",
-        "value": "160ms",
-        "purpose": "Button colour, border and shadow."
-      },
-      {
-        "name": "duration-nudge",
-        "value": "200ms",
-        "purpose": "Arrow translateX(3px) on link hover."
-      },
-      {
-        "name": "segment-swap",
-        "value": "1000ms interval, instant",
-        "purpose": "Live readouts replace lit and ghost layers once a second; never tweened."
-      },
-      {
-        "name": "blink",
-        "value": "opacity 1 to 0.12, steps(1, end)",
-        "purpose": "404 Err blinks at 1s infinitely; a refused form status blinks at 0.5s, 4 iterations."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "animation and transition: none",
-        "purpose": "Under prefers-reduced-motion everything is static."
+        "name": "live-refresh",
+        "value": "5000ms interval, no animation",
+        "purpose": "Region metrics replace their text in place."
       }
     ],
     "breakpoints": [
@@ -359,7 +349,7 @@
         "value": "1080px"
       },
       {
-        "name": "tablet",
+        "name": "nav",
         "value": "860px"
       },
       {
@@ -370,120 +360,111 @@
   },
   "components": [
     {
-      "name": "Lit Button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-lit",
-      "description": "Primary action cell: red fill, dark text, play glyph.",
-      "html": "<a class=\"ds-btn ds-btn--lit\" href=\"#\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M4 2.5v11L13 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"miter\"/></svg><span>Request access</span></a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; font: 600 13px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease); } .ds-btn:hover { color: var(--red-soft); border-color: var(--red); } .ds-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-btn:active { transform: translateY(1px); } .ds-btn--lit { color: #0a0a0a; border-color: var(--red); background: var(--red); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); } .ds-btn.ds-btn--lit:hover { background: var(--red-soft); border-color: var(--red-soft); color: #0a0a0a; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6); }"
+      "refersTo": "button-primary",
+      "description": "The one filled action per context: Request access, sign-in submit.",
+      "html": "<button class=\"ds-btn-primary\">Request access</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; background: #2563eb; color: #fff; font-family: \"Hanken Grotesk\", system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1; cursor: pointer; transition: background-color .15s ease; } .ds-btn-primary:hover { background: #1d4ed8; } .ds-btn-primary:focus-visible { outline: 2px solid #8db5ff; outline-offset: 3px; }"
     },
     {
-      "name": "Line Button",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "button-line",
-      "description": "Secondary action cell: transparent fill, hairline border, red on hover.",
-      "html": "<a class=\"ds-btn-line\" href=\"#\">Read the docs</a>",
-      "css": ".ds-btn-line { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; font: 600 13px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease); } .ds-btn-line:hover { color: var(--red-soft); border-color: var(--red); } .ds-btn-line:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-btn-line:active { transform: translateY(1px); } .ds-btn-line { background: transparent; }"
+      "refersTo": "button-outline",
+      "description": "Secondary action beside a primary: Read the docs, Sign in.",
+      "html": "<button class=\"ds-btn-outline\">Read the docs <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3 8h9.5M8.5 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 1px solid #34416b; border-radius: 8px; background: transparent; color: #e6e9f2; font-family: \"Hanken Grotesk\", system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; } .ds-btn-outline:hover { background: #111a33; border-color: #4a5888; } .ds-btn-outline:focus-visible { outline: 2px solid #8db5ff; outline-offset: 3px; }"
     },
     {
-      "name": "Field",
+      "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Mono input well with a label-style caption; red border and halo on focus.",
-      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"ds-email\">Work email</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" placeholder=\"you@team.dev\"></div>",
-      "css": ".ds-field { display: grid; gap: 8px; } .ds-field__label { font: 600 11.5px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); } .ds-input { width: 100%; min-height: 48px; padding: 12px 14px; font: 400 16px/1.4 var(--f-mono); color: var(--text); background: #070707; border: 1px solid var(--line-2); border-radius: 3px; transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease); } .ds-input::placeholder { color: var(--text-3); } .ds-input:hover { border-color: #5e2a22; } .ds-input:focus, .ds-input:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.18); }"
+      "description": "Form field with label above; blue border and halo on focus.",
+      "html": "<label class=\"ds-field\"><span>Work email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field { display: grid; gap: 7px; font-family: \"Hanken Grotesk\", system-ui, sans-serif; color: #e6e9f2; } .ds-field span { font-size: 14px; font-weight: 600; } .ds-input { width: 100%; font-family: \"Hanken Grotesk\", system-ui, sans-serif; font-size: 16px; line-height: 1.4; color: #e6e9f2; background: #0b1020; border: 1px solid #34416b; border-radius: 8px; padding: 11px 13px; caret-color: #8db5ff; transition: border-color .15s ease, box-shadow .15s ease; } .ds-input::placeholder { color: #8590ad; } .ds-input:hover { border-color: #4a5888; } .ds-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(59, 130, 246, .3); }"
     },
     {
-      "name": "Top Bar",
+      "name": "Navigation Bar",
       "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Sticky bar: segment wordmark, mono uppercase links, current page in red with an underline, sign-in cell.",
-      "html": "<header class=\"ds-bar\"><a class=\"ds-bar__brand\" href=\"#\"><span class=\"ds-mark\">CHANGEME</span></a><nav class=\"ds-bar__nav\"><a href=\"#\" aria-current=\"page\">Docs</a><a href=\"#\">Status</a><a href=\"#\">Changelog</a><a href=\"#\">Contact</a><a class=\"ds-bar__signin\" href=\"#\">Sign in</a></nav></header>",
-      "css": ".ds-bar { display: flex; align-items: center; gap: 28px; padding: 18px 24px; border-bottom: 1px solid var(--line); background: rgba(10, 10, 10, 0.94); } .ds-bar__brand { text-decoration: none; } .ds-mark { font: 700 20px/1 var(--f-seg14); letter-spacing: 0.04em; color: var(--red); text-shadow: 0 0 0.25em rgba(255, 59, 48, 0.35); } .ds-bar__nav { margin-left: auto; display: flex; align-items: center; gap: 30px; } .ds-bar__nav a { font: 600 12.5px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text-2); padding: 6px 0; border-bottom: 1px solid transparent; } .ds-bar__nav a:hover { color: var(--text); } .ds-bar__nav a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-bar__nav a[aria-current=\"page\"] { color: var(--red); border-bottom-color: var(--red); } .ds-bar__nav .ds-bar__signin { min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--radius); color: var(--text); } .ds-bar__nav .ds-bar__signin:hover { color: var(--red-soft); border-color: var(--red); }"
+      "refersTo": "nav-bar",
+      "description": "Sticky 68px bar: wordmark left, muted links, Sign in and small primary right.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\"><svg viewBox=\"0 0 64 64\" width=\"26\" height=\"26\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#2563eb\"/><path d=\"M18 22l14-8 14 8v20l-14 8-14-8z M18 22l14 8 14-8 M32 30v20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>CHANGEME_BRAND</a><nav><a href=\"#\" aria-current=\"page\">Docs</a><a href=\"#\">Status</a><a href=\"#\">Changelog</a><a href=\"#\">Contact</a></nav><a class=\"ds-signin\" href=\"#\">Sign in</a><a class=\"ds-cta\" href=\"#\">Request access</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 26px; height: 68px; padding: 0 24px; background: rgba(11, 16, 32, .95); border-bottom: 1px solid rgba(38, 49, 79, .8); font-family: \"Hanken Grotesk\", system-ui, sans-serif; } .ds-mark { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: #e6e9f2; font-weight: 700; font-size: 18px; letter-spacing: -.01em; text-decoration: none; } .ds-nav nav { display: flex; gap: 26px; } .ds-nav nav a { color: #a9b1c7; text-decoration: none; font-size: 15px; font-weight: 500; } .ds-nav nav a:hover, .ds-nav nav a[aria-current=page] { color: #e6e9f2; } .ds-signin { color: #e6e9f2; text-decoration: none; font-size: 15px; font-weight: 500; } .ds-signin:hover { color: #8db5ff; } .ds-cta { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; } .ds-cta:hover { background: #1d4ed8; } .ds-nav a:focus-visible { outline: 2px solid #8db5ff; outline-offset: 3px; border-radius: 4px; }"
     },
     {
-      "name": "Segment Readout",
-      "kind": "custom",
-      "refersTo": "panel",
-      "description": "Signature: a labelled panel cell with a fixed-width segment numeral, ghost cells behind lit digits.",
-      "html": "<div class=\"ds-panel\"><div class=\"ds-panel__head\"><span class=\"ds-label\">Edge CHANGEME_REGION</span><span class=\"ds-label ds-label--dim\">CHANGEME_HOST</span></div><span class=\"ds-label\">Events accepted per second</span><span class=\"ds-seg ds-seg--7 ds-big\"><span class=\"ds-seg__ghost\">88888</span><span class=\"ds-seg__lit\">!1507</span></span><div class=\"ds-inset\"><span class=\"ds-label\">Accept time, median</span><span><span class=\"ds-seg ds-seg--7 ds-mid\"><span class=\"ds-seg__ghost\">888</span><span class=\"ds-seg__lit\">!12</span></span><span class=\"ds-unit\">ms</span></span></div></div>",
-      "css": ".ds-seg { display: inline-grid; white-space: nowrap; line-height: 1; font-weight: 700; letter-spacing: 0.04em; } .ds-seg > span { grid-area: 1 / 1; } .ds-seg--7 { font-family: var(--f-seg7); } .ds-seg--14 { font-family: var(--f-seg14); } .ds-seg__ghost { color: var(--ghost-on-panel); } .ds-seg__lit { color: var(--red); text-shadow: 0 0 0.18em rgba(255, 59, 48, 0.45), 0 0 0.04em rgba(255, 110, 96, 0.6); } .ds-label { font: 600 11.5px/1.3 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-soft); } .ds-label--dim { color: var(--text-3); } .ds-panel { display: grid; gap: 16px; padding: 22px 24px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); } .ds-panel__head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); } .ds-big { font-size: 72px; } .ds-mid { font-size: 34px; } .ds-inset { display: grid; gap: 10px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; } .ds-unit { font: 600 12px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); margin-left: 0.5em; }"
-    },
-    {
-      "name": "Component State Row",
-      "kind": "custom",
-      "refersTo": "readout-inset",
-      "description": "Hairline row with a mono label and a green segment OK; green only because a state is reported.",
-      "html": "<ul class=\"ds-rows\"><li><span>Ingest API</span><span class=\"ds-seg ds-seg--14 ds-ok\"><span class=\"ds-seg__ghost\">~~</span><span class=\"ds-seg__lit\">OK</span></span></li><li><span>Query API</span><span class=\"ds-seg ds-seg--14 ds-ok\"><span class=\"ds-seg__ghost\">~~</span><span class=\"ds-seg__lit\">OK</span></span></li></ul>",
-      "css": ".ds-seg { display: inline-grid; white-space: nowrap; line-height: 1; font-weight: 700; letter-spacing: 0.04em; } .ds-seg > span { grid-area: 1 / 1; } .ds-seg--7 { font-family: var(--f-seg7); } .ds-seg--14 { font-family: var(--f-seg14); } .ds-seg__ghost { color: var(--ghost-on-panel); } .ds-seg__lit { color: var(--red); text-shadow: 0 0 0.18em rgba(255, 59, 48, 0.45), 0 0 0.04em rgba(255, 110, 96, 0.6); } .ds-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ds-rows li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 3px; font: 600 12px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); } .ds-rows .ds-seg { font-size: 22px; } .ds-ok .ds-seg__lit { color: var(--green); text-shadow: 0 0 0.18em rgba(0, 224, 96, 0.4); } .ds-ok .ds-seg__ghost { color: var(--green-ghost); }"
-    },
-    {
-      "name": "Text Link",
+      "name": "Changelog / Impact Tag",
       "kind": "chip",
-      "refersTo": "label",
-      "description": "Mono uppercase inline action with an arrow that nudges on hover.",
-      "html": "<a class=\"ds-link\" href=\"#\">Batching, gzip and retries <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"/></svg></a>",
-      "css": ".ds-link { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-soft); text-decoration: none; } .ds-link:hover { color: var(--red); } .ds-link:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; } .ds-link svg { transition: transform 200ms var(--ease); } .ds-link:hover svg { transform: translateX(3px); }"
+      "refersTo": "tag",
+      "description": "Outlined pill for change type or incident impact; state hue only when it reports state.",
+      "html": "<span class=\"ds-tag ds-tag--added\">Added</span> <span class=\"ds-tag ds-tag--fixed\">Fixed</span> <span class=\"ds-tag ds-tag--changed\">Changed</span>",
+      "css": ".ds-tag { display: inline-block; font-family: \"Hanken Grotesk\", system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.6; border-radius: 999px; padding: 2px 9px; border: 1px solid #34416b; color: #e6e9f2; } .ds-tag--added { border-color: rgba(52, 211, 153, .45); color: #34d399; } .ds-tag--fixed { border-color: rgba(141, 181, 255, .45); color: #8db5ff; } .ds-tag--changed { border-color: rgba(251, 191, 36, .45); color: #fbbf24; }"
+    },
+    {
+      "name": "Panel Card",
+      "kind": "card",
+      "refersTo": "panel-card",
+      "description": "Raised navy container with hairline border: auth, contact, closing call-to-action.",
+      "html": "<div class=\"ds-card\"><h3>Bring your organisation onto the mirror</h3><p>We open a small number of organisations every week.</p></div>",
+      "css": ".ds-card { background: #111a33; border: 1px solid #26314f; border-radius: 14px; padding: 30px; font-family: \"Hanken Grotesk\", system-ui, sans-serif; color: #e6e9f2; } .ds-card h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.015em; } .ds-card p { margin: 10px 0 0; color: #a9b1c7; font-size: 16px; line-height: 1.6; }"
+    },
+    {
+      "name": "Setup Card",
+      "kind": "custom",
+      "refersTo": "setup-tab",
+      "description": "Signature: ecosystem tabs over a terminal body; the only element with a shadow.",
+      "html": "<div class=\"ds-term\"><div class=\"ds-term__bar\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">npm</button><button role=\"tab\" aria-selected=\"false\">pip</button><button role=\"tab\" aria-selected=\"false\">Go</button><button role=\"tab\" aria-selected=\"false\">Docker</button></div><pre><span class=\"p\">$ </span><span class=\"k\">npm config set registry</span> <span class=\"u\">https://CHANGEME_HOST/npm/</span>\n<span class=\"p\">$ </span><span class=\"k\">npm ci</span>\nadded 1,184 packages in 11s\n<span class=\"ok\">&#10003;</span> 1,184 tarballs served from the CHANGEME_REGION cache</pre></div>",
+      "css": ".ds-term { background: #111a33; border: 1px solid #26314f; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .65); } .ds-term__bar { display: flex; gap: 2px; padding: 8px 10px 0 12px; border-bottom: 1px solid #26314f; } .ds-term__bar button { appearance: none; border: 0; background: none; cursor: pointer; color: #8590ad; font-family: \"Hanken Grotesk\", system-ui, sans-serif; font-weight: 500; font-size: 14px; line-height: 1; padding: 10px 12px 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; } .ds-term__bar button:hover { color: #e6e9f2; } .ds-term__bar button[aria-selected=true] { color: #e6e9f2; border-bottom-color: #2563eb; } .ds-term__bar button:focus-visible { outline: 2px solid #8db5ff; outline-offset: -2px; } .ds-term pre { margin: 0; padding: 22px; font-family: \"Spline Sans Mono\", ui-monospace, monospace; font-size: 15px; line-height: 1.85; color: #a9b1c7; white-space: pre-wrap; } .ds-term .p { color: #8590ad; } .ds-term .k { color: #e6e9f2; } .ds-term .u { color: #8db5ff; } .ds-term .ok { color: #34d399; }"
     }
   ],
   "narrative": {
-    "northStar": "The Front Panel",
-    "overview": "**Creative North Star: \"The Front Panel\"**\n\nThe site is the edge's own instrument face. A matte black chassis carries hairline dark-red cell borders, and every number and headline is set in a segment alphabet that is lit in LED red against the faint unlit segments behind it. Nothing on the page pretends to be a marketing page: the hero is a readout, the sections are labelled cells, the table is a ledger of digits. Density is that of a rack panel, quiet and evenly spaced, with the light coming from the type itself rather than from surfaces.\n\nThree voices share the work. Segment faces (DSEG14 for words, DSEG7 for digits) are the display. JetBrains Mono, uppercase and tracked, labels cells, sets controls, the hero line, code and tabular numbers. Barlow Semi Condensed carries reading prose, because mono at reading length is costume, not information. Colour is almost entirely red on black; green and amber appear only when a component reports its state.\n\nMotion is the motion of a display, not of a web page: values swap in place once a second, errors blink like an unset clock, nothing slides or fades in.",
+    "northStar": "The Well-Kept Registry",
+    "overview": "**Creative North Star: \"The Well-Kept Registry\"**\n\nThis is the category standard for a hosted package service, worn on purpose: a deep navy ground, raised navy panels drawn with one-pixel hairlines, one saturated blue for the action that matters, and a grotesque sans that reads as competent rather than clever. The site should sit beside package-registry hosting sites as an equal and draw no second look. Nothing is conceptual; the craft lives in the alignment, the hairlines and the honesty of the numbers.\n\nDensity is moderate and documentary. Content runs inside a 1200px column; landing sections breathe at 88px, while docs, status and changelog tighten into ruled lists and tables. The only movement is functional: the setup card's ecosystem tabs swap command and output in place, and the region numbers refresh every five seconds by changing their text, never by animating.\n\nThe system rejects concept worlds, glow, gradients, and every trace of the main branch's seven-segment / LED look. No asset, palette value or typeface is shared with that variant.",
     "keyCharacteristics": [
-      "Matte black ground with 1px dark-red hairline cells and small 2-4px corners.",
-      "Segment display type with ghost cells behind every lit character.",
-      "LED red as the single lit voice; green and amber reserved for state.",
-      "Mono uppercase labels and controls; condensed sans for prose.",
-      "Depth from emitted light (text glow), not from raised surfaces.",
-      "Instant swaps and stepped blinks; no tweened motion."
+      "Navy-on-navy tonal layering with 1px hairlines; one soft shadow, only under the hero setup card.",
+      "A single primary blue for filled actions; a lighter link blue for inline links and URLs.",
+      "Green, amber and red exist only to report state.",
+      "Hanken Grotesk for everything readable, Spline Sans Mono for everything you would paste into a terminal.",
+      "Gently rounded containers (8 to 14px); pills only for small state tags."
     ],
     "rules": [
       {
-        "name": "The Lit Voice Rule",
-        "body": "Red is the only colour that means \"on, current, or act here\". It is never used as a decorative tint on a surface larger than a button.",
+        "name": "The One Blue Rule",
+        "body": "The filled blue marks the primary action and nothing decorative. At most two filled blue buttons per viewport (nav plus one in-content).",
         "section": "colors"
       },
       {
-        "name": "The State-Only Rule",
-        "body": "Green means healthy and amber means degraded. Neither appears without a state behind it, and severity is also carried by weight and size, never by colour alone.",
+        "name": "The State-Only Color Rule",
+        "body": "Green, amber and red appear only when they report a state. They are never section accents, illustrations or brand color.",
         "section": "colors"
       },
       {
-        "name": "The Prose Steps Aside Rule",
-        "body": "Labels, controls, code and numbers are mono or segment; anything read as sentences at length is Barlow. Docs-prose h2s stay in Barlow too.",
+        "name": "The Paste Test Rule",
+        "body": "Anything a reader would type or paste (commands, URLs, paths, hostnames, tokens, versions) is mono; everything else is sans.",
         "section": "typography"
       },
       {
-        "name": "The Caption, Not Kicker Rule",
-        "body": "A label names the datum, field or cell it sits on. It is never placed as an eyebrow above a headline.",
+        "name": "The Tabular Numbers Rule",
+        "body": "Every number that updates or aligns in a column uses tabular figures.",
         "section": "typography"
       },
       {
-        "name": "The Light Source Rule",
-        "body": "Light comes from lit characters, not from surfaces. Panels never glow and never float.",
+        "name": "The Hairline Rule",
+        "body": "Separation comes from 1px borders and one-step tonal shifts, never from shadows, glows or gradients.",
         "section": "elevation"
-      },
-      {
-        "name": "The Hairline Cell Rule",
-        "body": "Every container is a 1px dark-red outlined cell with a 2-4px corner. No pills, no large radii, no borderless floating cards.",
-        "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** render every number and display headline through the segment helper with an explicit cell count, so ghost cells sit behind it.",
-      "**Do** keep red as the single lit voice and use green (#00e060) and amber (#ffb400) only for reported state.",
-      "**Do** caption data, fields and cells with the mono uppercase label (11.5px, 0.14em tracking).",
-      "**Do** set reading prose in Barlow Semi Condensed at 18px/1.55 within 70ch.",
-      "**Do** build containers as 1px hairline cells with 2-4px corners on panel black.",
-      "**Do** change values by instant swap and signal errors with a stepped blink; show static values under reduced motion."
+      "**Do** keep every surface on the navy scale and separate regions with 1px Hairline borders.",
+      "**Do** reserve Action Blue (#2563eb) fill for primary actions and use Link Blue (#8db5ff) for inline links.",
+      "**Do** set commands, paths, hosts and tokens in Spline Sans Mono, and numbers in tabular figures.",
+      "**Do** group related items in one bordered container with internal dividers.",
+      "**Do** update live numbers by replacing text, with no animation; honor reduced motion."
     ],
     "donts": [
-      "**Don't** tween, slide or fade numbers; segment displays switch, they do not move.",
-      "**Don't** put glow, gradients or drop shadows on panels; light belongs to lit characters.",
-      "**Don't** use green or amber decoratively, or signal severity with colour alone.",
-      "**Don't** set long prose in mono or in a segment face.",
-      "**Don't** place a label as an eyebrow above a headline.",
-      "**Don't** use the filament red (#8f1d17) for text that has to be read."
+      "**Don't** use gradients, glows, neon or LED/seven-segment effects, or anything from the main branch's look.",
+      "**Don't** use green, amber or red for anything but state.",
+      "**Don't** add shadows beyond the single setup-card lift.",
+      "**Don't** load fonts, icons or scripts from outside the node."
     ]
   }
 }

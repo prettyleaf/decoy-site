@@ -1,0 +1,28 @@
+{{define "title"}}pip, uv and Poetry · CHANGEME_BRAND docs{{end}}
+{{define "main"}}
+<div class="wrap docs">
+  {{template "docs-nav" .}}
+  <article class="prose">
+    <h1>pip, uv and Poetry</h1>
+    <p class="lead">The mirror serves the PyPI simple repository API (PEP 503 and the JSON form from PEP 691) at <code>https://CHANGEME_HOST/pypi/simple/</code>.</p>
+    <h2>Credentials</h2>
+    <p>Python tools use HTTP basic authentication. Use <code>__token__</code> as the user name and your access token as the password.</p>
+    <h2>pip</h2>
+    <div class="code"><div class="code__head"><span>Shell</span>{{template "copybtn" "#py-1"}}</div><pre id="py-1">pip config set global.index-url https://__token__:${MIRROR_TOKEN}@CHANGEME_HOST/pypi/simple/</pre></div>
+    <p>To keep the token out of the config file, put the host in <code>~/.netrc</code> instead and set only the URL.</p>
+    <h2>uv</h2>
+    <div class="code"><div class="code__head"><span>pyproject.toml</span>{{template "copybtn" "#py-2"}}</div><pre id="py-2">[[tool.uv.index]]
+name = "mirror"
+url = "https://CHANGEME_HOST/pypi/simple/"
+default = true</pre></div>
+    <div class="code"><div class="code__head"><span>Shell</span></div><pre>export UV_INDEX_MIRROR_USERNAME=__token__
+export UV_INDEX_MIRROR_PASSWORD=$MIRROR_TOKEN</pre></div>
+    <h2>Poetry</h2>
+    <div class="code"><div class="code__head"><span>Shell</span>{{template "copybtn" "#py-3"}}</div><pre id="py-3">poetry source add --priority=primary mirror https://CHANGEME_HOST/pypi/simple/
+poetry config http-basic.mirror __token__ "$MIRROR_TOKEN"</pre></div>
+    <h2>Hashes</h2>
+    <p>The mirror serves every file with the same SHA-256 that PyPI publishes, so <code>--require-hashes</code> and lockfiles with hashes work unchanged.</p>
+    <nav class="docs__pager" aria-label="Previous and next page"><a href="/docs/npm"><span>Previous</span>npm, pnpm and Yarn</a><a href="/docs/go"><span>Next</span>Go modules</a></nav>
+  </article>
+</div>
+{{end}}

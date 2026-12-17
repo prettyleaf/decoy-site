@@ -39,28 +39,31 @@ type Server struct {
 
 // Pages served by GET. Path -> template name under templates/pages.
 var pageRoutes = map[string]string{
-	"/":                    "index",
-	"/docs/":               "docs/index",
-	"/docs/quickstart":     "docs/quickstart",
-	"/docs/sending-events": "docs/sending-events",
-	"/docs/api":            "docs/api",
-	"/docs/limits":         "docs/limits",
-	"/status":              "status",
-	"/changelog":           "changelog",
-	"/contact":             "contact",
-	"/login":               "login",
-	"/reset-password":      "reset-password",
-	"/legal/privacy":       "legal/privacy",
-	"/legal/terms":         "legal/terms",
+	"/":                "index",
+	"/docs/":           "docs/index",
+	"/docs/quickstart": "docs/quickstart",
+	"/docs/npm":        "docs/npm",
+	"/docs/pypi":       "docs/pypi",
+	"/docs/go":         "docs/go",
+	"/docs/containers": "docs/containers",
+	"/docs/tokens":     "docs/tokens",
+	"/docs/api":        "docs/api",
+	"/status":          "status",
+	"/changelog":       "changelog",
+	"/contact":         "contact",
+	"/login":           "login",
+	"/reset-password":  "reset-password",
+	"/legal/privacy":   "legal/privacy",
+	"/legal/terms":     "legal/terms",
 }
 
-// Paths a real product would have behind sign-in or under another name.
+// Paths a real product would have under another name.
 var redirects = map[string]string{
-	"/signup":          "/contact#access",
-	"/sign-up":         "/contact#access",
-	"/register":        "/contact#access",
-	"/join":            "/contact#access",
-	"/pricing":         "/contact#access",
+	"/signup":          "/contact",
+	"/sign-up":         "/contact",
+	"/register":        "/contact",
+	"/pricing":         "/contact",
+	"/sales":           "/contact",
 	"/signin":          "/login",
 	"/sign-in":         "/login",
 	"/logout":          "/login",
@@ -69,11 +72,13 @@ var redirects = map[string]string{
 	"/terms":           "/legal/terms",
 	"/index.html":      "/",
 	"/docs/index.html": "/docs/",
+	"/documentation":   "/docs/",
 }
 
 var behindLogin = map[string]bool{
 	"/dashboard": true, "/app": true, "/account": true, "/settings": true,
-	"/projects": true, "/billing": true, "/tokens": true, "/search": true,
+	"/orgs": true, "/billing": true, "/tokens": true, "/packages": true,
+	"/mirrors": true, "/audit-log": true,
 }
 
 func newServer(cfg *Config) (*Server, error) {
@@ -172,9 +177,9 @@ func (s *Server) loadStatic() error {
 			ct = "application/octet-stream"
 		}
 		sum := sha256.Sum256(b)
-		cache := "public, max-age=3600"
+		cache := "max-age=86400"
 		if ext == ".woff2" || ext == ".png" || ext == ".ico" {
-			cache = "public, max-age=604800"
+			cache = "max-age=2592000, immutable"
 		}
 		f := &staticFile{body: b, ctype: ct, etag: `"` + hex.EncodeToString(sum[:8]) + `"`, cache: cache}
 		// Icons and the manifest live at the root, everything else under /static/.
@@ -198,12 +203,11 @@ func (s *Server) Handler() http.Handler {
 func (s *Server) headers(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
+		h.Set("Strict-Transport-Security", "max-age=63072000")
+		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'")
 		h.Set("X-Content-Type-Options", "nosniff")
-		h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
-		h.Set("X-Frame-Options", "DENY")
-		h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()")
-		h.Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
-		h.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+		h.Set("Referrer-Policy", "same-origin")
+		h.Set("Cross-Origin-Opener-Policy", "same-origin")
 		if !s.cfg.AccessLog {
 			next.ServeHTTP(w, r)
 			return
@@ -229,18 +233,11 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	p := r.URL.Path
 
 	switch {
-	case p == "/healthz":
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		w.Header().Set("Cache-Control", "no-store")
-		if r.Method != http.MethodGet && r.Method != http.MethodHead {
-			w.Header().Set("Allow", "GET, HEAD")
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-			return
-		}
-		fmt.Fprintln(w, "ok")
-		return
-	case strings.HasPrefix(p, "/api/") || p == "/api" || strings.HasPrefix(p, "/v1/") || p == "/v1":
+	case strings.HasPrefix(p, "/api/") || p == "/api":
 		s.api(w, r)
+		return
+	case isRegistryPath(p):
+		s.registry(w, r)
 		return
 	case p == "/robots.txt", p == "/sitemap.xml", p == "/.well-known/security.txt", p == "/security.txt":
 		s.wellKnown(w, r)
@@ -256,7 +253,7 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		s.onlyGet(w, r, func() { http.Redirect(w, r, to, http.StatusFound) })
 		return
 	}
-	if behindLogin[strings.TrimSuffix(p, "/")] || strings.HasPrefix(p, "/dashboard/") || strings.HasPrefix(p, "/projects/") {
+	if behindLogin[strings.TrimSuffix(p, "/")] || strings.HasPrefix(p, "/dashboard/") || strings.HasPrefix(p, "/orgs/") {
 		s.onlyGet(w, r, func() { http.Redirect(w, r, "/login?next="+url.QueryEscape(p), http.StatusFound) })
 		return
 	}
@@ -379,9 +376,9 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, status int, name
 	h := w.Header()
 	h.Set("Content-Type", "text/html; charset=utf-8")
 	if d.CSRF != "" || name == "index" || name == "status" {
-		h.Set("Cache-Control", "no-store")
+		h.Set("Cache-Control", "private, no-cache")
 	} else {
-		h.Set("Cache-Control", "public, max-age=300")
+		h.Set("Cache-Control", "max-age=120")
 	}
 	h.Set("Content-Length", fmt.Sprint(buf.Len()))
 	w.WriteHeader(status)
@@ -393,7 +390,8 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, status int, name
 func (s *Server) errorPage(w http.ResponseWriter, r *http.Request, status int) {
 	// A JSON client gets JSON even outside the API.
 	if strings.Contains(r.Header.Get("Accept"), "application/json") && !strings.Contains(r.Header.Get("Accept"), "text/html") {
-		s.apiError(w, r, status, codeFor(status), messageFor(status, r))
+		code, title := codeFor(status)
+		s.apiError(w, r, status, code, title, messageFor(status, r))
 		return
 	}
 	s.render(w, r, status, "error", nil)

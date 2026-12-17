@@ -19,8 +19,8 @@ func testServer(t *testing.T) *Server {
 		Version: "2.19.3",
 		Seed:    42,
 		Values: map[string]string{
-			"BRAND": "Testbrand", "HOST": "edge.test", "REGION": "eu-test-1",
-			"CITY": "Testcity", "EMAIL": "hi@edge.test", "COMPANY": "Test Ltd",
+			"BRAND": "Testbrand", "HOST": "mirror.test", "REGION": "eu-test-1",
+			"CITY": "Testcity", "EMAIL": "hi@mirror.test", "COMPANY": "Test Ltd",
 		},
 	}
 	s, err := newServer(cfg)
@@ -70,16 +70,26 @@ func TestStatusCodes(t *testing.T) {
 		{"GET", "/wp-login.php", 404},
 		{"DELETE", "/", 405},
 		{"PUT", "/login", 405},
-		{"GET", "/healthz", 200},
+		{"GET", "/healthz", 404},
 		{"GET", "/robots.txt", 200},
 		{"GET", "/.well-known/security.txt", 200},
 		{"GET", "/favicon.ico", 200},
 		{"GET", "/api/v1/health", 200},
+		{"GET", "/api/v1/region", 200},
 		{"GET", "/api/v1/status", 200},
 		{"GET", "/api/v1/unknown", 404},
-		{"GET", "/v1/events", 405},
-		{"POST", "/v1/events", 401},
-		{"OPTIONS", "/v1/batch", 204},
+		{"GET", "/api/v1/tokens", 401},
+		{"PUT", "/api/v1/tokens", 405},
+		{"OPTIONS", "/api/v1/pins", 204},
+		{"GET", "/v2/", 401},
+		{"GET", "/v2/library/alpine/manifests/3.20", 401},
+		{"GET", "/v2/token", 401},
+		{"GET", "/npm/-/ping", 200},
+		{"GET", "/npm/react", 401},
+		{"GET", "/pypi/", 301},
+		{"GET", "/pypi/simple/requests/", 401},
+		{"GET", "/go/golang.org/x/sys/@v/list", 401},
+		{"POST", "/go/x", 405},
 	}
 	for _, c := range cases {
 		if w := do(s, c.method, c.path, nil, nil); w.Code != c.want {
@@ -90,21 +100,41 @@ func TestStatusCodes(t *testing.T) {
 
 func TestAPIAuth(t *testing.T) {
 	s := testServer(t)
-	w := do(s, "POST", "/v1/events", nil, nil)
-	if !strings.HasPrefix(w.Header().Get("WWW-Authenticate"), `Bearer realm="Testbrand"`) {
-		t.Errorf("missing WWW-Authenticate: %q", w.Header().Get("WWW-Authenticate"))
+	type apiErr struct {
+		Errors []struct{ Status, Code string } `json:"errors"`
 	}
-	var body struct {
-		Error struct{ Code string } `json:"error"`
+	w := do(s, "GET", "/api/v1/tokens", nil, nil)
+	if w.Header().Get("WWW-Authenticate") != `Bearer realm="api"` {
+		t.Errorf("WWW-Authenticate: %q", w.Header().Get("WWW-Authenticate"))
 	}
+	var body apiErr
 	json.Unmarshal(w.Body.Bytes(), &body)
-	if body.Error.Code != "missing_token" {
-		t.Errorf("code %q", body.Error.Code)
+	if len(body.Errors) != 1 || body.Errors[0].Code != "unauthenticated" || body.Errors[0].Status != "401" {
+		t.Errorf("body %+v", body)
 	}
-	w = do(s, "POST", "/v1/events", nil, map[string]string{"Authorization": "Bearer nope"})
+	w = do(s, "GET", "/api/v1/tokens", nil, map[string]string{"Authorization": "Bearer nope"})
+	body = apiErr{}
 	json.Unmarshal(w.Body.Bytes(), &body)
-	if w.Code != 401 || body.Error.Code != "invalid_token" {
-		t.Errorf("malformed token: %d %q", w.Code, body.Error.Code)
+	if w.Code != 401 || body.Errors[0].Code != "invalid_token" {
+		t.Errorf("malformed token: %d %+v", w.Code, body)
+	}
+}
+
+func TestRegistryProtocols(t *testing.T) {
+	s := testServer(t)
+	w := do(s, "GET", "/v2/library/alpine/manifests/3.20", nil, nil)
+	if w.Header().Get("Docker-Distribution-Api-Version") != "registry/2.0" {
+		t.Error("missing Docker-Distribution-Api-Version")
+	}
+	want := `Bearer realm="https://mirror.test/v2/token",service="mirror.test",scope="repository:library/alpine:pull"`
+	if got := w.Header().Get("WWW-Authenticate"); got != want {
+		t.Errorf("oci challenge %q", got)
+	}
+	if !strings.Contains(w.Body.String(), `"code":"UNAUTHORIZED"`) {
+		t.Errorf("oci body %s", w.Body.String())
+	}
+	if w := do(s, "GET", "/pypi/simple/", nil, nil); w.Header().Get("WWW-Authenticate") != `Basic realm="pypi"` {
+		t.Error("pypi challenge")
 	}
 }
 
@@ -112,15 +142,15 @@ func TestLoginNeverSucceeds(t *testing.T) {
 	s := testServer(t)
 	w := do(s, "GET", "/login", nil, nil)
 	cookie := w.Result().Cookies()[0]
-	tok := regexp.MustCompile(`name="csrf_token" value="([0-9a-f]{64})"`).FindStringSubmatch(w.Body.String())[1]
+	tok := regexp.MustCompile(`name="_xsrf" value="([0-9a-f]{64})"`).FindStringSubmatch(w.Body.String())[1]
 
-	form := url.Values{"csrf_token": {tok}, "email": {"a@example.com"}, "password": {"hunter2"}}
+	form := url.Values{"_xsrf": {tok}, "email": {"a@example.com"}, "password": {"hunter2"}}
 	r := httptest.NewRequest("POST", "/login", strings.NewReader(form.Encode()))
 	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	r.AddCookie(cookie)
 	rec := httptest.NewRecorder()
 	s.Handler().ServeHTTP(rec, r)
-	if rec.Code != 401 || !strings.Contains(rec.Body.String(), "Incorrect email or password.") {
+	if rec.Code != 401 || !strings.Contains(rec.Body.String(), "The email or password is incorrect.") {
 		t.Errorf("login: %d", rec.Code)
 	}
 	if strings.Contains(rec.Body.String(), "hunter2") {
@@ -140,8 +170,11 @@ func TestLoginNeverSucceeds(t *testing.T) {
 func TestSynthStable(t *testing.T) {
 	s := &Synth{seed: 7}
 	at := time.Date(2026, 12, 16, 14, 0, 0, 0, time.UTC)
-	if s.EPS(at) != s.EPS(at) {
-		t.Fatal("EPS not deterministic")
+	if s.RPS(at) != s.RPS(at) || s.Objects(0, at) != s.Objects(0, at) {
+		t.Fatal("synth not deterministic")
+	}
+	if s.Objects(0, at.Add(24*time.Hour)) <= s.Objects(0, at) {
+		t.Error("objects should grow")
 	}
 	for _, inc := range s.Incidents(at) {
 		if !inc.Resolved.Before(at) {
@@ -150,10 +183,12 @@ func TestSynthStable(t *testing.T) {
 	}
 }
 
-func TestSegHTML(t *testing.T) {
-	got := string(segHTML("7", "12", 3))
-	if !strings.Contains(got, `>!12<`) || !strings.Contains(got, `>888<`) {
-		t.Errorf("seg padding: %s", got)
+func TestNoMainBranchAssets(t *testing.T) {
+	s := testServer(t)
+	for p := range s.static {
+		if strings.Contains(p, "dseg") || strings.Contains(p, "jetbrains") || strings.Contains(p, "barlow") {
+			t.Errorf("asset from the main variant: %s", p)
+		}
 	}
 	_ = http.StatusOK
 }

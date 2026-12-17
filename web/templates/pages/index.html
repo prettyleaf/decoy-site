@@ -1,112 +1,150 @@
-{{define "title"}}CHANGEME_BRAND · Telemetry ingest at the CHANGEME_CITY edge{{end}}
-{{define "bodyclass"}}page-home{{end}}
+{{define "title"}}CHANGEME_BRAND · Private package mirror for npm, PyPI, Go and containers{{end}}
 {{define "main"}}
 <section class="hero">
-  <div class="hero__copy">
-    <h1 class="hero__title">
-      <span class="hero__line">{{seg14 "LOGS IN" 0}}</span>
-      <span class="hero__line">{{seg14 "ANSWERS OUT" 0}}</span>
-    </h1>
-    <p class="hero__lede">Log ingest at the CHANGEME_CITY edge. 30 days, one dashboard, invite-only.</p>
-    <div class="actions">
-      <a class="btn btn--lit" href="/contact#access">{{template "icon-play"}}<span>Request access</span></a>
-      <a class="btn btn--line" href="/docs/quickstart">Read the docs</a>
+  <div class="wrap hero__grid">
+    <div>
+      <h1>Fast, reliable package installs for your whole team.</h1>
+      <p class="hero__sub">A private mirror for npm, PyPI, Go modules and container images that sits close to your CI and keeps every artifact it fetches.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/contact">Request access</a>
+        <a class="btn btn--outline" href="/docs/quickstart">Read the docs {{template "icon-arrow"}}</a>
+      </div>
+      <p class="hero__note">Organisations join by invitation. This mirror serves CHANGEME_REGION from CHANGEME_CITY.</p>
+    </div>
+
+    <div class="term" data-tabs>
+      <div class="term__bar" role="tablist" aria-label="Package manager">
+        <button class="term__tab" type="button" role="tab" id="tab-npm" aria-controls="setup-npm" aria-selected="true">npm</button>
+        <button class="term__tab" type="button" role="tab" id="tab-pip" aria-controls="setup-pip" aria-selected="false" tabindex="-1">pip</button>
+        <button class="term__tab" type="button" role="tab" id="tab-go" aria-controls="setup-go" aria-selected="false" tabindex="-1">Go</button>
+        <button class="term__tab" type="button" role="tab" id="tab-docker" aria-controls="setup-docker" aria-selected="false" tabindex="-1">Docker</button>
+        <button class="iconbtn" type="button" data-copy="tabs">{{template "icon-copy"}}<span>Copy</span></button>
+      </div>
+      <div class="term__panels">
+      <div class="term__body" role="tabpanel" id="setup-npm" aria-labelledby="tab-npm" tabindex="0" data-copy-text="npm config set registry https://CHANGEME_HOST/npm/
+npm config set //CHANGEME_HOST/npm/:_authToken $MIRROR_TOKEN">
+<pre><span class="ln"><span class="p">$ </span><span class="k">npm config set registry</span> \</span><span class="ln">    <span class="u">https://CHANGEME_HOST/npm/</span></span><span class="ln"><span class="p">$ </span><span class="k">npm config set</span> \</span><span class="ln">    <span class="u">//CHANGEME_HOST/npm/</span>:_authToken \</span><span class="ln">    <span class="v">$MIRROR_TOKEN</span></span><span class="ln"><span class="p">$ </span><span class="k">npm ci</span></span><span class="ln">added 1,184 packages in 11s</span><span class="ln"><span class="ok">✓</span> served from the CHANGEME_REGION cache</span></pre>
+      </div>
+      <div class="term__body" role="tabpanel" id="setup-pip" aria-labelledby="tab-pip" tabindex="0" hidden data-copy-text="pip config set global.index-url https://CHANGEME_HOST/pypi/simple/">
+<pre><span class="ln"><span class="p">$ </span><span class="k">pip config set global.index-url</span> \</span><span class="ln">    <span class="u">https://CHANGEME_HOST/pypi/simple/</span></span><span class="ln"><span class="p">$ </span><span class="k">pip install</span> -r requirements.txt</span><span class="ln">Collecting django==5.2.4</span><span class="ln">Collecting psycopg==3.2.9</span><span class="ln">Collecting celery==5.5.3</span><span class="ln">Successfully installed 84 packages</span><span class="ln"><span class="ok">✓</span> served from the CHANGEME_REGION cache</span></pre>
+      </div>
+      <div class="term__body" role="tabpanel" id="setup-go" aria-labelledby="tab-go" tabindex="0" hidden data-copy-text="go env -w GOPROXY=https://CHANGEME_HOST/go/,direct GOAUTH=netrc">
+<pre><span class="ln"><span class="p">$ </span><span class="k">go env -w</span> \</span><span class="ln">    GOPROXY=<span class="u">https://CHANGEME_HOST/go/</span>,direct</span><span class="ln"><span class="p">$ </span><span class="k">go env -w</span> GOAUTH=netrc</span><span class="ln"><span class="p">$ </span><span class="k">go build</span> ./...</span><span class="ln">go: downloading golang.org/x/net v0.43.0</span><span class="ln">go: downloading golang.org/x/sys v0.35.0</span><span class="ln">go: downloading github.com/lib/pq v1.10.9</span><span class="ln"><span class="ok">✓</span> served from the CHANGEME_REGION cache</span></pre>
+      </div>
+      <div class="term__body" role="tabpanel" id="setup-docker" aria-labelledby="tab-docker" tabindex="0" hidden data-copy-text="docker login CHANGEME_HOST -u token --password-stdin <<< &#34;$MIRROR_TOKEN&#34;">
+<pre><span class="ln"><span class="p">$ </span><span class="k">docker login</span> <span class="u">CHANGEME_HOST</span> \</span><span class="ln">    -u token --password-stdin \</span><span class="ln">    &lt;&lt;&lt; "<span class="v">$MIRROR_TOKEN</span>"</span><span class="ln">Login Succeeded</span><span class="ln"><span class="p">$ </span><span class="k">docker pull</span> \</span><span class="ln">    <span class="u">CHANGEME_HOST/docker.io/library/postgres:17</span></span><span class="ln">Status: Downloaded newer image</span><span class="ln"><span class="ok">✓</span> served from the CHANGEME_REGION cache</span></pre>
+      </div>
+      </div>
     </div>
   </div>
-
-  {{with .Edge}}
-  <aside class="panel edge" aria-labelledby="edge-title" data-edge>
-    <div class="panel__head">
-      <h2 class="label" id="edge-title">Edge CHANGEME_REGION</h2>
-      <span class="label label--dim">CHANGEME_HOST</span>
-    </div>
-    <div class="edge__eps">
-      <span class="label">Events accepted per second</span>
-      <span class="edge__big" data-metric="eps" data-cells="5">{{seg7 .EPS 5}}</span>
-    </div>
-    <div class="edge__pair">
-      <div>
-        <span class="label">Accept time, median</span>
-        <span class="edge__mid"><span data-metric="p50" data-cells="3">{{seg7 .P50 3}}</span><span class="unit">ms</span></span>
-      </div>
-      <div>
-        <span class="label">Rejected</span>
-        <span class="edge__mid"><span data-metric="rejected" data-cells="3">{{seg7 (pct .Rejected 2) 3}}</span><span class="unit">%</span></span>
-      </div>
-    </div>
-  {{end}}
-    <ul class="edge__rows" aria-label="Components">
-      {{range .Components}}
-      <li><span>{{.Name}}</span><span class="state state--ok">{{seg14 "OK" 2}}</span></li>
-      {{end}}
-    </ul>
-    <a class="edge__more" href="/status">Status history {{template "icon-arrow"}}</a>
-  </aside>
 </section>
 
-<section class="send" aria-labelledby="send-title">
-  <div class="send__intro">
-    <h2 class="h2 h2--seg" id="send-title">{{seg14 "FIRST EVENT" 0}}</h2>
-    <p>Any HTTP client will do. One JSON object per event, or newline-delimited JSON for a batch of up to 5,000 events or 1&nbsp;MiB.</p>
-    <a class="link" href="/docs/sending-events">Batching, gzip and retries {{template "icon-arrow"}}</a>
+<section class="section section--alt" aria-labelledby="ecos-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ecos-title">Four registries behind one address</h2>
+      <p>Point each package manager at its path on the mirror. Nothing to install, no plugins: the mirror speaks each registry's own protocol.</p>
+    </div>
+    <div class="ecos">
+      <div class="eco">
+        <h3>npm</h3>
+        <p>Packages and tarballs, including scoped packages and dist-tags.</p>
+        <dl><dt>Mirror path</dt><dd>/npm/</dd><dt>Upstream</dt><dd>registry.npmjs.org</dd></dl>
+        <a href="/docs/npm">npm setup</a>
+      </div>
+      <div class="eco">
+        <h3>PyPI</h3>
+        <p>The simple index, wheels and source distributions for pip, uv and Poetry.</p>
+        <dl><dt>Mirror path</dt><dd>/pypi/simple/</dd><dt>Upstream</dt><dd>pypi.org</dd></dl>
+        <a href="/docs/pypi">PyPI setup</a>
+      </div>
+      <div class="eco">
+        <h3>Go modules</h3>
+        <p>A GOPROXY for public modules, with checksums checked against sum.golang.org.</p>
+        <dl><dt>Mirror path</dt><dd>/go/</dd><dt>Upstream</dt><dd>proxy.golang.org</dd></dl>
+        <a href="/docs/go">Go setup</a>
+      </div>
+      <div class="eco">
+        <h3>Container images</h3>
+        <p>Pull-through for OCI images and their layers, multi-arch manifests included.</p>
+        <dl><dt>Mirror path</dt><dd>/v2/</dd><dt>Upstream</dt><dd>docker.io, ghcr.io, quay.io</dd></dl>
+        <a href="/docs/containers">Container setup</a>
+      </div>
+    </div>
   </div>
-  <figure class="code code--annotated">
-    <figcaption class="code__head"><span class="label">Request</span><button class="code__copy" type="button" data-copy="#first-request">{{template "icon-copy"}}<span>Copy</span></button></figcaption>
-<pre id="first-request"><code><span class="ln">curl https://CHANGEME_HOST/v1/events \</span><span class="ln">  -H "Authorization: Bearer $INGEST_TOKEN" \</span><span class="ln">  -H "Content-Type: application/json" \</span><span class="ln">  -d '{"level":"info","service":"api","msg":"deploy finished"}'</span></code></pre>
-    <ol class="code__notes">
-      <li><span class="code__n">1</span><span>The edge nearest your servers. Events stay in its region.</span></li>
-      <li><span class="code__n">2</span><span>An ingest token from your project settings. It can only write.</span></li>
-      <li><span class="code__n">3</span><span>JSON for one event, <code>application/x-ndjson</code> for a batch.</span></li>
-      <li><span class="code__n">4</span><span>Any fields you like. <code>level</code>, <code>service</code> and <code>msg</code> get their own columns.</span></li>
+</section>
+
+
+{{$r := .Region}}
+<section class="section" aria-labelledby="live-title" data-region>
+  <div class="wrap live">
+    <div class="live__head">
+      <h2 id="live-title">This mirror right now</h2>
+      <p>Traffic on the CHANGEME_REGION mirror across all organisations. Refreshed every few seconds.</p>
+      <p class="stamp"><span class="dot" aria-hidden="true"></span>Updated <span data-k="at">{{.Now.Format "15:04:05"}} UTC</span></p>
+    </div>
+    <div>
+      <dl class="metrics">
+        <div class="metric"><dt>Requests per second</dt><dd data-k="rps">{{num $r.RPS}}</dd></div>
+        <div class="metric"><dt>Egress</dt><dd><span data-k="egress">{{gbps $r.Egress}}</span><small>Gbit/s</small></dd></div>
+        <div class="metric"><dt>Cache hit rate</dt><dd><span data-k="hit">{{f1 $r.HitRate}}</span><small>%</small></dd></div>
+        <div class="metric"><dt>Time to first byte</dt><dd><span data-k="ttfb">{{$r.TTFB}}</span><small>ms p50</small></dd></div>
+      </dl>
+      <div class="table-wrap synctable">
+        <table>
+          <caption class="vh">Upstream sync</caption>
+          <thead><tr><th scope="col">Ecosystem</th><th scope="col" class="col-up">Upstream</th><th scope="col" class="r">Artifacts kept</th><th scope="col">Index checked</th></tr></thead>
+          <tbody>
+          {{$now := .Now}}{{range .Ecosystems}}
+            <tr><td>{{.Name}}</td><td class="mono col-up">{{.Upstream}}</td><td class="r">{{num .Objects}}</td><td><span class="state state--ok"><span class="dot" aria-hidden="true"></span>{{ago $now .LastSync}}</span></td></tr>
+          {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="flow-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="flow-title">How a request is served</h2>
+      <p>The first install of a version pays the trip upstream. Every install after that, on any machine in your organisation, does not.</p>
+    </div>
+    <ol class="flow">
+      <li><h3>Your client asks the mirror</h3><p>npm, pip, go or docker request a package from <code>CHANGEME_HOST</code> with your organisation's token.</p></li>
+      <li><h3>Cache hit</h3><p>If the version is already here, it is served from disk in CHANGEME_CITY, typically in under 20 ms.</p></li>
+      <li><h3>Cache miss</h3><p>Otherwise the mirror fetches it once from the upstream registry and streams it to you as it arrives.</p></li>
+      <li><h3>Verified and kept</h3><p>The artifact is checked against the registry's published checksum and kept, even if upstream later removes it.</p></li>
     </ol>
-    <div class="code__reply">
-      <span class="label">Response</span>
-<pre><code>HTTP/2 202
-content-type: application/json
+  </div>
+</section>
 
-{"accepted": 1, "batch": "b_01JF8Q2M4W7T3X9V"}</code></pre>
+<section class="section" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="why-title">Why teams put a mirror in front of public registries</h2>
     </div>
-  </figure>
-</section>
-
-<section class="ledger" aria-labelledby="ledger-title">
-  <div class="ledger__head">
-    <h2 class="h2 h2--seg" id="ledger-title">{{seg14 "LAST 6 HOURS" 0}}</h2>
-    <p>Events accepted at this edge, counted before storage. The current hour is still filling.</p>
-  </div>
-  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ledger-title">
-  <table class="table">
-    <thead><tr><th scope="col">Hour, UTC</th><th scope="col">Events</th><th scope="col">Batches</th><th scope="col">Accept p50</th><th scope="col">Rejected</th></tr></thead>
-    <tbody>
-    {{range .Hours 6}}
-      <tr{{if .Current}} class="is-now"{{end}}>
-        <th scope="row">{{hhmm .Hour}}{{if .Current}} <span class="now">now</span>{{end}}</th>
-        <td class="num">{{seg7 (mega .Events) 3}}<span class="unit">M</span></td><td class="num">{{seg7 (kilo .Batches) 3}}<span class="unit">k</span></td><td class="num">{{seg7 .P50 3}}<span class="unit">ms</span></td><td class="num">{{seg7 (pct .Rejected 2) 3}}<span class="unit">%</span></td>
-      </tr>
-    {{end}}
-    </tbody>
-  </table>
+    <dl class="points">
+      <div><dt>Builds that survive upstream outages</dt><dd>When a public registry is slow, rate-limits your CI or goes down, installs keep working from what the mirror already holds.</dd></div>
+      <div><dt>Packages that cannot disappear</dt><dd>A version you depended on stays available after it is unpublished or yanked upstream. Your lockfiles keep resolving.</dd></div>
+      <div><dt>Pin and block versions</dt><dd>Pin a package to known versions for the whole organisation, or block a version with one API call when an advisory lands.</dd></div>
+      <div><dt>An audit log of every fetch</dt><dd>See which project pulled which version, when, and with which token. Export it to your own storage for as long as you need.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="spec" aria-labelledby="spec-title">
-  <h2 class="h2 h2--seg" id="spec-title">{{seg14 "WHAT YOU GET" 0}}</h2>
-  <dl class="spec__list">
-    <div><dt class="label">Ingest</dt><dd>HTTPS with JSON or NDJSON, gzip accepted. Batches up to 1&nbsp;MiB are acknowledged in one round trip and are idempotent by batch ID, so retries never duplicate events.</dd></div>
-    <div><dt class="label">Retention</dt><dd>30 days, all of it searchable. Export any time range to NDJSON from the dashboard or the API.</dd></div>
-    <div><dt class="label">Query</dt><dd>Field filters, full-text search and time ranges. Saved searches can run on a schedule and email the team when they match.</dd></div>
-    <div><dt class="label">Access</dt><dd>One organisation per team, member roles, and separate tokens per project for writing and reading.</dd></div>
-    <div><dt class="label">Data location</dt><dd>Events sent to CHANGEME_HOST are stored in CHANGEME_CITY and are not copied out of the region.</dd></div>
-  </dl>
-</section>
-
-<section class="close" aria-labelledby="close-title">
-  <div class="close__panel panel">
-    <h2 class="close__title" id="close-title"><span class="hero__line">{{seg14 "REQUEST" 0}}</span><span class="hero__line">{{seg14 "ACCESS" 0}}</span></h2>
-    <p>We open a few teams at a time. Tell us what you would send and roughly how much, and we will reply when there is room.</p>
-    <div class="actions">
-      <a class="btn btn--lit" href="/contact#access">{{template "icon-play"}}<span>Request access</span></a>
-      <a class="btn btn--line btn--plain" href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a>
+<section class="section" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close">
+      <div>
+        <h2 id="close-title">Bring your organisation onto the mirror</h2>
+        <p>We open a small number of organisations every week. Tell us what you build and where your CI runs.</p>
+      </div>
+      <div class="close__actions">
+        <a class="btn btn--primary" href="/contact">Request access</a>
+        <a class="btn btn--outline" href="/login">Sign in</a>
+      </div>
     </div>
   </div>
 </section>

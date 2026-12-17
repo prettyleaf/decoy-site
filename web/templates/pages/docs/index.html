@@ -1,30 +1,32 @@
 {{define "title"}}Documentation · CHANGEME_BRAND{{end}}
-{{define "bodyclass"}}page-docs{{end}}
 {{define "main"}}
-<div class="docs">
+<div class="wrap docs">
   {{template "docs-nav" .}}
   <article class="prose">
-    <h1 class="page-title">{{seg14 "DOCS" 0}}</h1>
-    <p class="lede">CHANGEME_BRAND collects logs and events from your services over HTTPS, keeps them for 30 days and lets your team search them from one dashboard. These pages cover everything a service needs to start sending.</p>
-
-    <h2>How it fits together</h2>
-    <p>Your services send events to an <strong>edge</strong>: a regional endpoint such as <code>CHANGEME_HOST</code>. The edge checks the token, validates each event, acknowledges the batch and writes it to storage in the same region. The dashboard and the Query API read from that storage.</p>
-    <p>An <strong>organisation</strong> holds your team's members. Each organisation has <strong>projects</strong>, usually one per environment or per product, and each project has its own tokens:</p>
-    <ul>
-      <li><strong>Ingest tokens</strong> can only write events. Put them in your services.</li>
-      <li><strong>API tokens</strong> can read and manage the project. Keep them out of anything a browser loads.</li>
-    </ul>
-
-    <h2>Where to start</h2>
-    <ul class="doc-links">
-      <li><a href="/docs/quickstart">Quickstart</a> <span>From a new project to your first event in the dashboard.</span></li>
-      <li><a href="/docs/sending-events">Sending events</a> <span>Event shape, batching, compression, retries and idempotency.</span></li>
-      <li><a href="/docs/api">API reference</a> <span>Every endpoint, its parameters and its errors.</span></li>
-      <li><a href="/docs/limits">Limits and retention</a> <span>Sizes, rates, and how long data stays.</span></li>
-    </ul>
-
-    <h2>Getting help</h2>
-    <p>Write to <a href="mailto:CHANGEME_EMAIL">CHANGEME_EMAIL</a> with your organisation name and, for API errors, the <code>request_id</code> from the response. Current incidents are on the <a href="/status">status page</a>.</p>
+    <h1>Documentation</h1>
+    <p class="lead">CHANGEME_BRAND is a private pull-through mirror. Your package managers talk to the mirror instead of the public registries; the mirror fetches each artifact once, verifies it, keeps it and serves it to everyone in your organisation.</p>
+    <p>This mirror is <code>CHANGEME_HOST</code>, region <code>CHANGEME_REGION</code>. All paths below are relative to it.</p>
+    <div class="docs__index">
+      <a href="/docs/quickstart"><strong>Quickstart</strong><span>Create a token and point one project at the mirror.</span></a>
+      <a href="/docs/tokens"><strong>Access tokens</strong><span>Read-only and CI tokens, scopes, rotation.</span></a>
+      <a href="/docs/npm"><strong>npm, pnpm and Yarn</strong><span>Registry URL, scoped packages, lockfiles.</span></a>
+      <a href="/docs/pypi"><strong>pip, uv and Poetry</strong><span>Index URL, credentials, hashes.</span></a>
+      <a href="/docs/go"><strong>Go modules</strong><span>GOPROXY, GOAUTH and the checksum database.</span></a>
+      <a href="/docs/containers"><strong>Container images</strong><span>Docker, containerd and Kubernetes pulls.</span></a>
+    </div>
+    <h2>Paths on this mirror</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Ecosystem</th><th scope="col">Path</th><th scope="col">Upstream</th></tr></thead>
+        <tbody>
+          <tr><td>npm</td><td class="mono">/npm/</td><td class="mono">registry.npmjs.org</td></tr>
+          <tr><td>PyPI</td><td class="mono">/pypi/simple/</td><td class="mono">pypi.org</td></tr>
+          <tr><td>Go modules</td><td class="mono">/go/</td><td class="mono">proxy.golang.org</td></tr>
+          <tr><td>Container images</td><td class="mono">/v2/</td><td class="mono">docker.io, ghcr.io, quay.io</td></tr>
+          <tr><td>Management API</td><td class="mono">/api/v1/</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
   </article>
 </div>
 {{end}}

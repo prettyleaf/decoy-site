@@ -1,0 +1,26 @@
+{{define "title"}}Go modules · CHANGEME_BRAND docs{{end}}
+{{define "main"}}
+<div class="wrap docs">
+  {{template "docs-nav" .}}
+  <article class="prose">
+    <h1>Go modules</h1>
+    <p class="lead">The mirror is a module proxy that speaks the GOPROXY protocol at <code>https://CHANGEME_HOST/go/</code>. It follows proxy.golang.org for public modules.</p>
+    <h2>Configure the go command</h2>
+    <div class="code"><div class="code__head"><span>Shell</span>{{template "copybtn" "#go-1"}}</div><pre id="go-1">go env -w GOPROXY=https://CHANGEME_HOST/go/,direct
+go env -w GOAUTH=netrc</pre></div>
+    <p>Add the token to <code>~/.netrc</code>; the go command sends it only to this host:</p>
+    <div class="code"><div class="code__head"><span>~/.netrc</span></div><pre>machine CHANGEME_HOST login token password mt_…</pre></div>
+    <h2>Checksum database</h2>
+    <p>Leave <code>GOSUMDB</code> at its default. The go command keeps verifying modules against sum.golang.org, and the mirror refuses to serve a module whose hash does not match it.</p>
+    <h2>Private modules</h2>
+    <p>Modules on your own hosts are not mirrored. List them in <code>GOPRIVATE</code> so the go command fetches them directly:</p>
+    <div class="code"><div class="code__head"><span>Shell</span></div><pre>go env -w GOPRIVATE=git.your-company.example</pre></div>
+    <h2>Errors you may see</h2>
+    <ul>
+      <li><code>401 Unauthorized</code>: the netrc entry is missing or the token was revoked.</li>
+      <li><code>410 Gone</code>: the version does not exist upstream; check the tag.</li>
+    </ul>
+    <nav class="docs__pager" aria-label="Previous and next page"><a href="/docs/pypi"><span>Previous</span>pip, uv and Poetry</a><a href="/docs/containers"><span>Next</span>Container images</a></nav>
+  </article>
+</div>
+{{end}}

@@ -1,53 +1,29 @@
 {{define "title"}}Quickstart · CHANGEME_BRAND docs{{end}}
-{{define "bodyclass"}}page-docs{{end}}
 {{define "main"}}
-<div class="docs">
+<div class="wrap docs">
   {{template "docs-nav" .}}
   <article class="prose">
-    <h1 class="page-title">{{seg14 "QUICKSTART" 0}}</h1>
-    <p class="lede">Four steps from an invitation to your first event in the dashboard. Each step changes one line.</p>
-
-    <ol class="steps">
-      <li class="step">
-        <span class="step__n">{{seg7 "1" 1}}</span>
-        <div class="step__body">
-          <h2>Create a project</h2>
-          <p>Sign in at <a href="/login">CHANGEME_HOST/login</a> with the address your invitation went to. Under <strong>Projects</strong>, choose <strong>New project</strong> and pick this edge, <code>CHANGEME_REGION</code>. The region cannot be changed later.</p>
-        </div>
-      </li>
-      <li class="step">
-        <span class="step__n">{{seg7 "2" 1}}</span>
-        <div class="step__body">
-          <h2>Make an ingest token</h2>
-          <p>In the project, open <strong>Settings → Tokens</strong> and create an ingest token. It is shown once. Export it where your service runs:</p>
-<pre><code>export INGEST_TOKEN=ek_live_••••••••••••••••••••••••••••••••</code></pre>
-        </div>
-      </li>
-      <li class="step">
-        <span class="step__n">{{seg7 "3" 1}}</span>
-        <div class="step__body">
-          <h2>Send one event</h2>
-          <p>Only the URL changes between regions:</p>
-<pre><code>curl https://CHANGEME_HOST/v1/events \
-  -H "Authorization: Bearer $INGEST_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"level":"info","service":"checkout","msg":"hello"}'</code></pre>
-          <p>A <code>202 Accepted</code> with <code>{"accepted": 1}</code> means the event is stored. A <code>401</code> means the token is wrong or was revoked; see <a href="/docs/api#errors">errors</a>.</p>
-        </div>
-      </li>
-      <li class="step">
-        <span class="step__n">{{seg7 "4" 1}}</span>
-        <div class="step__body">
-          <h2>Find it in the dashboard</h2>
-          <p>Open <strong>Search</strong> and filter on the service you sent:</p>
-<pre><code>service:checkout level:info</code></pre>
-          <p>Events are searchable within about two seconds of the <code>202</code>.</p>
-        </div>
-      </li>
-    </ol>
-
-    <h2>Next</h2>
-    <p>Send from your application rather than <code>curl</code>: <a href="/docs/sending-events">Sending events</a> covers batching, compression and safe retries, with examples in Python, Go and Node.js.</p>
+    <h1>Quickstart</h1>
+    <p class="lead">Five minutes from an invitation to your first install through the mirror.</p>
+    <h2>1. Create a token</h2>
+    <p>Sign in at <a href="/login">CHANGEME_HOST/login</a>, open <strong>Settings → Access tokens</strong> and create a <em>read</em> token. Tokens start with <code>mt_</code>. Keep it in your shell or CI secret store as <code>MIRROR_TOKEN</code>.</p>
+    <div class="code"><div class="code__head"><span>Shell</span>{{template "copybtn" "#qs-1"}}</div><pre id="qs-1">export MIRROR_TOKEN=mt_…</pre></div>
+    <h2>2. Point one project at the mirror</h2>
+    <p>Start with a single repository. For npm, add an <code>.npmrc</code> next to <code>package.json</code>:</p>
+    <div class="code"><div class="code__head"><span>.npmrc</span>{{template "copybtn" "#qs-2"}}</div><pre id="qs-2">registry=https://CHANGEME_HOST/npm/
+//CHANGEME_HOST/npm/:_authToken=${MIRROR_TOKEN}</pre></div>
+    <p>Other package managers: <a href="/docs/pypi">pip, uv and Poetry</a>, <a href="/docs/go">Go</a>, <a href="/docs/containers">containers</a>.</p>
+    <h2>3. Install</h2>
+    <p>Run your usual install. The first run fills the cache; the second is served from CHANGEME_CITY.</p>
+    <div class="code"><div class="code__head"><span>Shell</span></div><pre>$ npm ci
+added 1,184 packages in 11s</pre></div>
+    <h2>4. Check it went through the mirror</h2>
+    <p>The dashboard lists the project's fetches within a minute. From the command line, <code>npm ping</code> answers from the mirror:</p>
+    <div class="code"><div class="code__head"><span>Shell</span></div><pre>$ npm ping
+npm notice PING https://CHANGEME_HOST/npm/
+npm notice PONG 41ms</pre></div>
+    <div class="note"><strong>Lockfiles keep working.</strong> Resolved URLs in <code>package-lock.json</code> may still name registry.npmjs.org; npm rewrites them to the configured registry on install.</div>
+    <nav class="docs__pager" aria-label="Next page"><a href="/docs/tokens"><span>Next</span>Access tokens</a></nav>
   </article>
 </div>
 {{end}}

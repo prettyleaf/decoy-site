@@ -1,15 +1,18 @@
-<header class="bar">
-  <a class="bar__brand" href="/" aria-label="CHANGEME_BRAND, home"><span class="brandmark">{{seg14 "CHANGEME_BRAND" 0}}</span></a>
-  <span class="bar__edge label">Edge CHANGEME_REGION</span>
-  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
-    <span class="vh">Menu</span>
-  </button>
-  <nav class="bar__nav" id="site-nav" aria-label="Primary">
-    <a href="/docs/"{{if current . "/docs"}} aria-current="page"{{end}}>Docs</a>
-    <a href="/status"{{if current . "/status"}} aria-current="page"{{end}}>Status</a>
-    <a href="/changelog"{{if current . "/changelog"}} aria-current="page"{{end}}>Changelog</a>
-    <a href="/contact"{{if current . "/contact"}} aria-current="page"{{end}}>Contact</a>
-    <a class="btn btn--line bar__signin" href="/login"{{if current . "/login"}} aria-current="page"{{end}}>Sign in</a>
-  </nav>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="wordmark" href="/">{{template "mark"}}<span>CHANGEME_BRAND</span></a>
+    <nav class="nav__links" id="primary-nav" aria-label="Primary">
+      <a href="/docs/"{{if current . "/docs"}} aria-current="page"{{end}}>Docs</a>
+      <a href="/status"{{if current . "/status"}} aria-current="page"{{end}}>Status</a>
+      <a href="/changelog"{{if current . "/changelog"}} aria-current="page"{{end}}>Changelog</a>
+      <a href="/contact"{{if current . "/contact"}} aria-current="page"{{end}}>Contact</a>
+      <a class="only-menu" href="/login"{{if current . "/login"}} aria-current="page"{{end}}>Sign in</a>
+      <a class="only-menu" href="/contact">Request access</a>
+    </nav>
+    <div class="nav__aside">
+      <a class="signin" href="/login">Sign in</a>
+      <a class="btn btn--primary btn--sm" href="/contact">Request access</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu>{{template "icon-menu"}}<span class="vh">Menu</span></button>
+    </div>
+  </div>
 </header>

@@ -1,6 +1,7 @@
 // Command decoy-site serves the public site of a small, invite-only
-// telemetry ingest service: pages, docs, a status page, sign-in and an API
-// that answers like a real one. It keeps no accounts and stores nothing.
+// package mirror: pages, docs, a status page, sign-in, an API and the
+// registry endpoints, all answering like a real service. It keeps no
+// accounts and stores nothing.
 package main
 
 import (

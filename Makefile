@@ -3,8 +3,8 @@ VERSION  ?= $(shell git describe --tags --always 2>/dev/null || echo dev)
 LDFLAGS  := -s -w
 
 # Sample values for local preview only.
-PREVIEW_ENV := SITE_BRAND="Northwind Ingest" SITE_HOST=edge-1.example.com SITE_REGION=eu-north-1 \
-               SITE_CITY=Stockholm SITE_EMAIL=hello@example.com SITE_COMPANY="Northwind Labs AB, Stockholm"
+PREVIEW_ENV := SITE_BRAND="Northfield Mirror" SITE_HOST=mirror-1.example.com SITE_REGION=eu-central-2 \
+               SITE_CITY=Frankfurt SITE_EMAIL=access@example.com SITE_COMPANY="Northfield Software GmbH"
 
 .PHONY: build run test dist clean
 

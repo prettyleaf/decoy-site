@@ -1,14 +1,17 @@
 {{define "docs-nav"}}
 <nav class="docs__nav" aria-label="Documentation">
-  <h2 class="label">Documentation</h2>
+  <h2>Getting started</h2>
   <a href="/docs/"{{if eq .Path "/docs/"}} aria-current="page"{{end}}>Overview</a>
   <a href="/docs/quickstart"{{if eq .Path "/docs/quickstart"}} aria-current="page"{{end}}>Quickstart</a>
-  <a href="/docs/sending-events"{{if eq .Path "/docs/sending-events"}} aria-current="page"{{end}}>Sending events</a>
-  <a href="/docs/api"{{if eq .Path "/docs/api"}} aria-current="page"{{end}}>API reference</a>
-  <a href="/docs/limits"{{if eq .Path "/docs/limits"}} aria-current="page"{{end}}>Limits and retention</a>
-  <h2 class="label">Elsewhere</h2>
+  <a href="/docs/tokens"{{if eq .Path "/docs/tokens"}} aria-current="page"{{end}}>Access tokens</a>
+  <h2>Package managers</h2>
+  <a href="/docs/npm"{{if eq .Path "/docs/npm"}} aria-current="page"{{end}}>npm, pnpm and Yarn</a>
+  <a href="/docs/pypi"{{if eq .Path "/docs/pypi"}} aria-current="page"{{end}}>pip, uv and Poetry</a>
+  <a href="/docs/go"{{if eq .Path "/docs/go"}} aria-current="page"{{end}}>Go modules</a>
+  <a href="/docs/containers"{{if eq .Path "/docs/containers"}} aria-current="page"{{end}}>Container images</a>
+  <h2>Reference</h2>
+  <a href="/docs/api"{{if eq .Path "/docs/api"}} aria-current="page"{{end}}>Management API</a>
   <a href="/status">Status</a>
   <a href="/changelog">Changelog</a>
-  <a href="/contact">Support</a>
 </nav>
 {{end}}

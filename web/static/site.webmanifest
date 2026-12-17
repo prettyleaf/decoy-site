@@ -2,11 +2,9 @@
   "name": "CHANGEME_BRAND",
   "short_name": "CHANGEME_BRAND",
   "icons": [
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
     { "src": "/static/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "start_url": "/",
-  "display": "browser",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a"
+  "theme_color": "#0b1020",
+  "background_color": "#0b1020",
+  "display": "browser"
 }

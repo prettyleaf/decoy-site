@@ -1,21 +1,17 @@
 {{define "title"}}{{.StatusTitle}} · CHANGEME_BRAND{{end}}
-{{define "bodyclass"}}page-error{{end}}
 {{define "main"}}
-<section class="err">
-  <div class="err__display" aria-hidden="true">
-    <span class="err__err">{{seg7 "Err" 3}}</span>
-    <span class="err__code">{{seg7 .Status 3}}</span>
-  </div>
-  <h1 class="err__title h2--seg">{{seg14 .StatusTitle 0}}</h1>
+<div class="wrap oops">
   {{if eq .Status 405}}
-  <p>This address does not accept that kind of request.</p>
+  <h1>That method is not allowed here</h1>
+  <p>Error 405: this address does not accept that kind of request. If you followed a link, go back and try again.</p>
   {{else}}
-  <p>Nothing lives at <code>{{.Path}}</code>. It may have moved, or the link has a typo.</p>
+  <h1>We could not find that page</h1>
+  <p>Error 404: the address may be mistyped, or the page has moved. Package manager paths live under <code>/npm/</code>, <code>/pypi/simple/</code>, <code>/go/</code> and <code>/v2/</code>.</p>
   {{end}}
-  <div class="actions">
-    <a class="btn btn--lit" href="/">{{template "icon-play"}}<span>Home</span></a>
-    <a class="btn btn--line" href="/docs/">Docs</a>
-    <a class="btn btn--line" href="/status">Status</a>
-  </div>
-</section>
+  <ul>
+    <li><a class="btn btn--primary" href="/">Go to the home page</a></li>
+    <li><a class="btn btn--outline" href="/docs/">Documentation</a></li>
+    <li><a class="btn btn--outline" href="/status">Status</a></li>
+  </ul>
+</div>
 {{end}}
